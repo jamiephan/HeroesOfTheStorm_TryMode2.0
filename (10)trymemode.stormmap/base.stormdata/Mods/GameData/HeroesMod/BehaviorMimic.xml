@@ -70071,6 +70071,17 @@
         <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
         <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
     </CAbilBehavior>
+    <CBehaviorAbility id="MBXalatathVoidEruptionV2MissileTimedLife">
+        <Buttons Face="MB_btn_on" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2MissileTimedLife_AbilBehavior,On" />
+        <Buttons Face="MB_btn_off" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2MissileTimedLife_AbilBehavior,Off" />
+    </CBehaviorAbility>
+    <CAbilBehavior id="MBXalatathVoidEruptionV2MissileTimedLife_AbilBehavior">
+        <Flags index="Toggle" value="1" />
+        <Flags index="Transient" value="1" />
+        <BehaviorArray value="XalatathVoidEruptionV2MissileTimedLife" />
+        <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
+        <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
+    </CAbilBehavior>
     <CBehaviorAbility id="MBXalatathVoidEruptionV2FlightDamageController">
         <Buttons Face="MB_btn_on" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2FlightDamageController_AbilBehavior,On" />
         <Buttons Face="MB_btn_off" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2FlightDamageController_AbilBehavior,Off" />
@@ -70090,6 +70101,17 @@
         <Flags index="Toggle" value="1" />
         <Flags index="Transient" value="1" />
         <BehaviorArray value="XalatathVoidEruptionV2CCListener" />
+        <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
+        <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
+    </CAbilBehavior>
+    <CBehaviorAbility id="MBXalatathVoidEruptionV2OrbitTimestopBehavior">
+        <Buttons Face="MB_btn_on" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2OrbitTimestopBehavior_AbilBehavior,On" />
+        <Buttons Face="MB_btn_off" Type="AbilCmd" AbilCmd="MBXalatathVoidEruptionV2OrbitTimestopBehavior_AbilBehavior,Off" />
+    </CBehaviorAbility>
+    <CAbilBehavior id="MBXalatathVoidEruptionV2OrbitTimestopBehavior_AbilBehavior">
+        <Flags index="Toggle" value="1" />
+        <Flags index="Transient" value="1" />
+        <BehaviorArray value="XalatathVoidEruptionV2OrbitTimestopBehavior" />
         <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
         <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
     </CAbilBehavior>
@@ -70141,6 +70163,17 @@
         <Flags index="Toggle" value="1" />
         <Flags index="Transient" value="1" />
         <BehaviorArray value="XalatathVoidVolley2CasterBehavior" />
+        <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
+        <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
+    </CAbilBehavior>
+    <CBehaviorAbility id="MBXalatathLockFacingPoint">
+        <Buttons Face="MB_btn_on" Type="AbilCmd" AbilCmd="MBXalatathLockFacingPoint_AbilBehavior,On" />
+        <Buttons Face="MB_btn_off" Type="AbilCmd" AbilCmd="MBXalatathLockFacingPoint_AbilBehavior,Off" />
+    </CBehaviorAbility>
+    <CAbilBehavior id="MBXalatathLockFacingPoint_AbilBehavior">
+        <Flags index="Toggle" value="1" />
+        <Flags index="Transient" value="1" />
+        <BehaviorArray value="XalatathLockFacingPoint" />
         <CmdButtonArray index="On" DefaultButtonFace="MB_btn_on" />
         <CmdButtonArray index="Off" DefaultButtonFace="MB_btn_off" />
     </CAbilBehavior>
