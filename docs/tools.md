@@ -16,7 +16,7 @@ last_modified_date: 2026-12-19 14:50:00
 
 - [Node.js](https://nodejs.org): (Latest or LTS should be fine)
 
-After installing the the applications above, run `npm install` in this directory.
+After installing the applications above, run `npm install` in this directory.
 
 ### Configuration
 
@@ -78,7 +78,7 @@ Use this when you want to force a fresh download of game files on the next extra
 
 The tool will extract all of the `*.s2ma` files and output them to `s2ma/` directory.
 
-To view or extract them, I suggest uses [MPQ Editor](http://www.zezula.net/en/mpq/download.html).
+To view or extract them, I suggest using [MPQ Editor](http://www.zezula.net/en/mpq/download.html).
 
 > Note: This is the same as [s2ma repo](https://github.com/jamiephan/HeroesOfTheStorm_S2MA)
 
@@ -107,8 +107,17 @@ Compositions: `default` (original map), `spectator` (5 AI vs 5 AI) or `XvY` (`X`
 
 Output files are named `{map}-patch-{composition}-{YYYYMMDD_HHmmSS}.stormmap`.
 
-{: .important }
-> Run `npm run build:xml` at least once before using this tool.
+{: .note }
+> If you get a GitHub rate limit error, [generate a token](https://github.com/settings/personal-access-tokens/new) (select **Public repositories**, no permissions needed) and add it to `.env`: `GITHUB_TOKEN=github_pat_xxx`
+
+{: .tip }
+> To install the patched stormmaps with a UI conveniently, use [Try Mode 2.0 Installer](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0Installer).
+
+#### Interactive Mode
+
+If you did not pass in the command line options for maps, compositions, or output folder, the tool will prompt you interactively for each of them.
+
+#### Command Line Options
 
 Without options it asks for the maps, compositions and output folder interactively. To skip a question, pass the option after `--`:
 
@@ -118,15 +127,14 @@ Without options it asks for the maps, compositions and output folder interactive
 | `--compositions <list>` | `-c` | Comma separated compositions, or `all` |
 | `--output <folder>` | `-o` | Folder to save the patched stormmaps to |
 
+Example:
+
 ```bash
 npm run build:stormmap -- -m Battlefield of Eternity,Garden of Terror -c default,spectator,1v1 -o ./output
 ```
 
-{: .note }
+{: .highlight }
 > The `--` is required. Without it, npm reads the options itself instead of passing them to the tool.
-
-{: .tip }
-> To install the patched stormmaps with a UI conveniently, use [Try Mode 2.0 Installer](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0Installer).
 
 ---
 
@@ -143,10 +151,10 @@ This allows you to freely add any ability to any hero (it will appear in the ite
 To do so, add the behavior to the selected units (e.g using the chat command [`addbehavior MZeratulCleave`](./usage/LibUnits.md#-command-addbehavior))
 
 {: .note }
-> Note that some abilities have special requirements. For example, ultimates may require `Ultimate2Unlocked` or `Ultimate2Unlocked` behavior — you will need to add these to the unit as well (e.g chat command `adb Ultimate2Unlocked`). Details on each abilities requirements will be shown inside the generated XML file.
+> Note that some abilities have special requirements. For example, ultimates may require `Ultimate1Unlocked` or `Ultimate2Unlocked` behavior — you will need to add these to the unit as well (e.g chat command `adb Ultimate2Unlocked`). Details on each ability's requirements will be shown inside the generated XML file.
 
 {: .note }
-> Note: After generation, it will run a function similar to `npm run build:xml` once, since its a XML mod after all.
+> Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
 
 The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/AbilityMimic.xml`. You can change it with `.env` variable: `TOOLS_MIMC_ABILITY_XML_GENERATION_LOCATION`
 
@@ -165,12 +173,12 @@ This tool searches through all `<CBehaviorBuff>` entries and maps each to a *tog
 This will generate an ability with the prefixed `MB`. For example, the behavior `AurielResurrectLightSpeedControllerBehavior` (The behavior that gives massive movement speed to units that are resurrected by Auriel Lv20 Resurrection talent) will generate an ability `MBAurielResurrectLightSpeedControllerBehavior`, You can add this ability as a behavior to units using the chat command [`addbehavior MBAurielResurrectLightSpeedControllerBehavior`](./usage/LibUnits.md#-command-addbehavior).
 
 {: .note }
-> Note: This will also respect the game settings, e.g Stuns and Silences will disable hotkey bars. Therefore it is not recommended to use `MBPermaStun` (Behavior Buff: `PermaStun`) or `MBPermaSilence` (Behavior Buff: `PermaSilence`) since you cannot active again to cancel it. You will need to respawn / remove the behavior (not the ability but actual behavior buff) if you would like to regain control.
+> Note: This will also respect the game settings, e.g Stuns and Silences will disable hotkey bars. Therefore it is not recommended to use `MBPermaStun` (Behavior Buff: `PermaStun`) or `MBPermaSilence` (Behavior Buff: `PermaSilence`) since you cannot activate it again to cancel it. You will need to respawn / remove the behavior (not the ability but actual behavior buff) if you would like to regain control.
 
 {: .note }
-> Note: After generation, it will run a function similar to `npm run build:xml` once, since its a XML mod after all.
+> Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
 
-The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/AbilityMimic.xml`. You can change it with `.env` variable: `TOOLS_MIMC_BEHAVIOR_XML_GENERATION_LOCATION`
+The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/BehaviorMimic.xml`. You can change it with `.env` variable: `TOOLS_MIMC_BEHAVIOR_XML_GENERATION_LOCATION`
 
 ---
 
@@ -183,9 +191,9 @@ This tool searches through all `<CModel>` entries and maps each to a `<CUnit>`, 
 This will generate a unit with the prefixed `UN`. For instance, the model `RetreatPing` (White Flag retreat ping model) will have a unit `UNRetreatPing`, You can summon this unit using the chat command: [`summon UNRetreatPing`](./usage/LibUnits.md#-command-summon).
 
 {: .note }
-> Note: After generation, it will run a function similar to `npm run build:xml` once, since its a XML mod after all.
+> Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
 
-The generated XML file location is: : `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/ModelMimic.xml` You can change it with `.env` variable: `TOOLS_MIMC_MODEL_XML_GENERATION_LOCATION`
+The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/ModelMimic.xml` You can change it with `.env` variable: `TOOLS_MIMC_MODEL_XML_GENERATION_LOCATION`
 
 ---
 
@@ -227,13 +235,13 @@ Currently will mimic (AI and Native Libs is excluded):
 
 Mimic Libraries are identical to internal trigger libs (Created by Blizzard). However, due to some restrictions, some functionalities cannot be easily used (for example it will detect whether it is a development build or production build, to prevent normal users accessing the commands.)
 
->TODO: Found out what cause LibAIAI.galaxy to crash the map when mimic-ed. Currently exclude that lib from mimicking. 
+>TODO: Find out what causes LibAIAI.galaxy to crash the map when mimicked. Currently that lib is excluded from mimicking. 
 
-Hence, I have create a mimic lib that is identical to internal libs, but modified a few things automatically.
+Hence, I have created a mimic lib that is identical to internal libs, but modified a few things automatically.
 
 ##### Renamed all triggers, variables, function etc.
 
-To prevent conflict with the original library, I have renamed the prefix name to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
+To prevent conflict with the original library, I have renamed the prefix name to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will be changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
 
 ##### Changed Game Cheat Detection (Dev/Prod build detect)
 
@@ -243,7 +251,7 @@ Since there are two ways that Blizzard detect whether does the game are in dev m
         return false;
     }
 
-This is most commonly used, however it can be easily bypass it, as `libCore_gv_dEBUGDebuggingEnabled` is just a variable that can be overwritten, which already done in `libDEBUG.galaxy`.
+This is most commonly used, however it can be easily bypassed, as `libCore_gv_dEBUGDebuggingEnabled` is just a variable that can be overwritten, which is already done in `libDEBUG.galaxy`.
 
 However, another checking method on some triggers can not bypass:
 
@@ -257,7 +265,7 @@ Hence, all the mimic internal libs that checks for `GameCheatsEnabled(c_gameChea
 
 ##### Override `TriggerDebugOutput()` with a custom command `MimicTriggerDebugOutput()`
 
-Since those code are for debug purpose only, if you have played around SC2 Maps, you should come around the `TriggerDebugOutput` function. This is internally, which looks something like this:
+Since those code are for debug purpose only, if you have played around SC2 Maps, you should have come across the `TriggerDebugOutput` function. This is internally, which looks something like this:
 
 ![SC2 debug window](https://i.imgur.com/7IofkYI.png)
 
@@ -265,7 +273,7 @@ However, I cannot find a way to get the debug window up despite manually calling
 
 Those messages still carry out important information about the current state of the trigger call it was changed the `TriggerDebugOutput` inside the mimic internal libs to a custom function, that will output the message to `c_messageAreaSubtitle` instead, like how all the chat commands outputs.
 
-**Note:** This feature is *disabled* by default. Meaning it will not showing any messages. This is to prevent the bombardment from `SupportLib`'s logging messages (like `00:00|Player 1|ExperienceContribution 1234`). If you would like to toggle this functionality, you can use the chat command `tmtdo` or `togglemimictriggerdebugoutput` to do so.
+**Note:** This feature is *disabled* by default. Meaning it will not show any messages. This is to prevent the bombardment from `SupportLib`'s logging messages (like `00:00|Player 1|ExperienceContribution 1234`). If you would like to toggle this functionality, you can use the chat command `tmtdo` or `togglemimictriggerdebugoutput` to do so.
 
 ##### Prefixing Chat Commands
 

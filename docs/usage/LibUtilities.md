@@ -1,7 +1,7 @@
 ---
 title: 📚 Utilities Library
 nav_order: 1
-last_modified_date: Sat, 19 Sep 2026 23:25:02 GMT
+last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
 parent: 💻 Usage
 ---
 
@@ -111,7 +111,7 @@ This enables or disables "Alliance Control" (control units from other players, i
 
 ### 📝 Description: 
 {: .no_toc }
-Clear all text messages, including chat and debug messages with an optional delay.
+Clear all text messages, including chat and debug messages, with an optional delay.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -197,7 +197,7 @@ Change the color of a specific marker using an RGB value. The new color also app
     	(Change Marker 1 color to 255, 0, 0  (Red))
     > colormarker 10 0 0 0
     	(Change Marker 10 color to 0, 0, 0  (Black))
-    > colormarker 10 0 0 0
+    > colormarker 10 0 255 255
     	(Change Marker 10 color to 0, 255, 255  (Cyan))
 
 ### 🖼 UI Availability:
@@ -243,7 +243,7 @@ End the game instantly and kick all players from the game.
 {: .no_toc }
 Show a custom floating combat text with different built-in templates.
 
-The table is the available combinations of `state` and `type`. Columns are `state` (e.g `Shield`) and Rows are `type` (e.g `NormalAmountGiven`):
+The table shows the available combinations of `state` and `type`. Columns are `state` (e.g `Shield`) and Rows are `type` (e.g `NormalAmountGiven`):
 
 | `type` \ `state` | `Ability` | `Basic` | `Heal` | `Mana` | `Shield` | `XP` | `Quest` | `Reduced` |
 |-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -357,9 +357,9 @@ The trigger name will be `libMLBD_gt_MMBOEDebugStartImmediately_Func`. By using 
 ### 💡 Examples:
 {: .no_toc }
     > frt libUIUI_gt_InputBackslashKeyDown_Func
-    	(Force to run the trigger "libUIUI_gt_InputBackslashKeyDown_Func", which will show up the debug menu.)
+    	(Force-run the trigger "libUIUI_gt_InputBackslashKeyDown_Func", which will show the debug menu.)
     > forceruntrigger libSprt_gt_DEBUGHaveAITakeOverAI_Func
-    	(Force to run the trigger "libSprt_gt_DEBUGHaveAITakeOverAI_Func", which will have an AI take over your unit.)
+    	(Force-run the trigger "libSprt_gt_DEBUGHaveAITakeOverAI_Func", which will have an AI take over your unit.)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -375,7 +375,7 @@ The trigger name will be `libMLBD_gt_MMBOEDebugStartImmediately_Func`. By using 
 
 ### 📝 Description: 
 {: .no_toc }
-Get a Markers position in (X, Y, Z).
+Get a Marker's position in (X, Y, Z).
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -410,13 +410,13 @@ The `MapPath` is relative to:
  - `*.stormmods/base.stormmap/` for CASC / MPQ storage
  - `HEROES_INSTALL_LOCATION/maps/` for file system
 
-There are currently 4 built-in `.stormmaps` from CASC in Heroes, which the `MapPath` is:
+There are currently 4 built-in `.stormmap` files from CASC in Heroes, whose `MapPath` values are:
  - heroes/singleplayermaps/(10)trymemode.stormmap
  - `heroes/singleplayermaps/startingexperience/tutorial01.stormmap`
  - `heroes/singleplayermaps/startingexperience/tutorialmapmechanics.stormmap`
  - `heroes/singleplayermaps/startingexperience/tutorialveteran.stormmap`
 
-You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, which the `MapPath` will be `cool.stormmap`
+You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, in which case the `MapPath` will be `cool.stormmap`
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -428,9 +428,9 @@ You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g `H
 ### 💡 Examples:
 {: .no_toc }
     > lm heroes/singleplayermaps/startingexperience/tutorial01.stormmap
-    	(Exit and Load the tutorial 1 map)
+    	(Exit and load the tutorial 1 map)
     > loadmap heroes/singleplayermaps/startingexperience/tutorialveteran.stormmap
-    	(Exit and Load the veteran tutorial map.)
+    	(Exit and load the veteran tutorial map.)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -453,7 +453,7 @@ Get or set the minion wave spawn interval. Usually 30s, or 15s in ARAM.
     [seconds]
     	Required:	false
     	Type:		float
-    	Usage:		Defines interval for minion wave to spawn
+    	Usage:		Defines the interval for minion waves to spawn
     	Default:	(The map's original interval, usually 30 but 15 for ARAMs)
 
 ### 💡 Examples:
@@ -483,7 +483,7 @@ Get or set the minion wave spawn interval. Usually 30s, or 15s in ARAM.
 {: .no_toc }
 Play a Cutscene file (`*.StormCutscene`) directly. Press `Esc` anytime to stop it.
 
-The file path is relative to `*.stormmod/base.stormdata`. (e.g If Cutscene file is in `mods/heroesdata.stormmod/base.stormdata/Cutscenes/EndOfMatch/EndOfMatch_LineUp_Tassadar.StormCutscene`, the path will be `Cutscenes/EndOfMatch/EndOfMatch_LineUp_Tassadar.StormCutscene`)
+The file path is relative to `*.stormmod/base.stormdata`. (e.g. if the Cutscene file is in `mods/heroesdata.stormmod/base.stormdata/Cutscenes/EndOfMatch/EndOfMatch_LineUp_Tassadar.StormCutscene`, the path will be `Cutscenes/EndOfMatch/EndOfMatch_LineUp_Tassadar.StormCutscene`)
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -497,7 +497,7 @@ The file path is relative to `*.stormmod/base.stormdata`. (e.g If Cutscene file 
     > pcs Cutscenes/Tutorial_CursedHollow.StormCutscene
     	(Plays the Tutorial Cutscene for Cursed Hollow)
     > playcutscene Cutscenes/StoreMuradin.StormCutscene
-    	(Plays the Muradin Cutscene in the Collection Page (wait for 2 second to show Muradin))
+    	(Plays the Muradin Cutscene in the Collection Page (wait for 2 seconds to show Muradin))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -553,9 +553,9 @@ Removes a specific marker.
 ### 💡 Examples:
 {: .no_toc }
     > rmmarker 1
-    	(Removed Marker 1)
+    	(Remove Marker 1)
     > removemarker 10
-    	(Removed Marker 10)
+    	(Remove Marker 10)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -654,7 +654,7 @@ Restart the map without needing to re-enter. This is extremely useful when testi
 ### 📝 Description: 
 {: .no_toc }
 Manually set the camera object. The parameter is the id of `<CCamera id="xxx">`.
->**WARNING**: Set a non existing camera will actually **crash** the game.
+>**WARNING**: Setting a non-existent camera will actually **crash** the game.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -668,7 +668,7 @@ Manually set the camera object. The parameter is the id of `<CCamera id="xxx">`.
     > sco BlizzardAllStars
     	(Set the camera object to BlizzardAllStars (default game camera))
     > setcameraobject Dflt
-    	(Set the camera object to Dlft (default SC2 camera))
+    	(Set the camera object to Dflt (default SC2 camera))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -724,7 +724,7 @@ The game speed must be between 0 and 4:
 
 ### 📝 Description: 
 {: .no_toc }
-Start the game instantly (timer start, gate open, etc).
+Start the game instantly (timer starts, gates open, etc.).
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -788,7 +788,7 @@ Useful for quickly displaying strings from internal functions.
 ### 📝 Description: 
 {: .no_toc }
 Toggle Mass CDR. Resets the cooldown on all abilities every game loop (0.0625s).
-This is useful for bypassing the limit of Try Mode's Toggle Cooldown, which has a 1.5s cooldown between each reset.
+This is useful for bypassing the limit of Try Mode's Toggle Cooldown, which has a 0.5s cooldown between each reset.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -915,7 +915,7 @@ Run this command again to turn off this functionality.
     [radius]
     	Required:	false
     	Type:		float
-    	Usage:		The radius of the circle that units will be moved randomly
+    	Usage:		The radius of the circle within which units will move randomly
     	Default:	7
 
 ### 💡 Examples:
@@ -923,7 +923,7 @@ Run this command again to turn off this functionality.
     > trm 10
     	(Toggle Random Movement with circle radius of 10.)
     > togglerandommovement
-    	(Toggle Random Movement with circle radius of default 7.)
+    	(Toggle Random Movement with the default circle radius of 7.)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -976,9 +976,9 @@ Toggle the UI. This hides or shows all UI elements, including the HP bar, talent
 ### 💡 Examples:
 {: .no_toc }
     > tui
-    	(Toggle In game UI)
+    	(Toggle in-game UI)
     > toggleui
-    	(Toggle In game UI)
+    	(Toggle in-game UI)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -995,7 +995,7 @@ Toggle the UI. This hides or shows all UI elements, including the HP bar, talent
 ### 📝 Description: 
 {: .no_toc }
 Instantly declare a win for a team and end the game.
-Generally left team is **Team 1** and right team is **Team 2**.
+Generally, the left team is **Team 1** and the right team is **Team 2**.
 
 ### ⚙️ Parameters:
 {: .no_toc }

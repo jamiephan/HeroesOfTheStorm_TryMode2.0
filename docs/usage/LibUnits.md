@@ -1,7 +1,7 @@
 ---
 title: 📚 Units Library
 nav_order: 2
-last_modified_date: Sat, 19 Sep 2026 23:25:02 GMT
+last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
 parent: 💻 Usage
 ---
 
@@ -35,7 +35,7 @@ Add a behavior to selected unit(s). Behaviors are generally found in `<CBehavior
     > addbehavior MedivhArcaneBrillianceItem
     	(Add Medivh's Arcane Brilliance Ability to selected units)
     > adb PermaInvulnerable
-    	(Make all selected units permanent Invulnerable)
+    	(Make all selected units permanently invulnerable)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -112,11 +112,11 @@ Add an effect to the center of the camera. Effects are generally found in `<CEff
     > addeffectcamera DropUnderworldPowerupPersistent
     	(Add some Haunted Mines Skulls to camera location)
     > adec UnderworldBossRootsCreatePersistent
-    	(Add Haunted Mines's boss root animation to camera location)
+    	(Add Haunted Mines' boss root animation to camera location)
     > addeffectcamera NecromancerRaiseSkeletonCreationPersistent 10
-    	(Spawn 10 Xul's skeleton to camera location)
+    	(Spawn 10 of Xul's skeletons to camera location)
     > adec NecromancerRaiseSkeletonCreationPersistent 10 6
-    	(Spawn 10 Xul's skeleton to camera location with the effect owner of Player 6)
+    	(Spawn 10 of Xul's skeletons to camera location with the effect owner of Player 6)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -177,7 +177,7 @@ Changes ownership of the selected unit(s).
     > changeunitownership 1
     	(Change ownership of all selected units to Player 1)
     > cuo
-    	(Change all selected units's ownership to Player 6)
+    	(Change all selected units' ownership to Player 6)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -224,20 +224,20 @@ Clear all summoned unit(s) (spawned via the [summon](LibUnits.md#-command-summon
 
 >Note: Due to memory limitations, only the **last 500 summoned units** can be removed with this command. Older units will not be affected. To remove ALL summoned units, either respec your hero or restart the game.
 
->Self note: For each `MaxPlayer[16][100]`, is equivalent to around 30 `EventChatMessage` triggers. So more memory assigned to this, the less trigger can be used.
+>Self note: Each `MaxPlayer[16][100]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used.
 
 ### ⚙️ Parameters:
 {: .no_toc }
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Define to clear which player's summoned unit(s).
+    	Usage:		Defines which player's summoned unit(s) to clear.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
     > clu
-    	(Clear summoned unit(s) from player who used the command)
+    	(Clear summoned unit(s) from the player who used the command)
     > clearunits 6
     	(Clear summoned unit(s) from Player 6)
 
@@ -344,7 +344,7 @@ Get all selected units from a specific player.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Define which player to get all the units.
+    	Usage:		Defines which player to get all the units from.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -402,7 +402,7 @@ Get all units owned by a specific player.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Define which player to get all the units.
+    	Usage:		Defines which player to get all the units from.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -412,7 +412,7 @@ Get all units owned by a specific player.
     > getunits 7
     	(Get all units owned by Player 7)
     > getunits 15
-    	(Get all units owned by Player 15 (Player 15 usually are neutral mercenary camps.))
+    	(Get all units owned by Player 15 (Player 15 usually owns the neutral mercenary camps.))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -464,7 +464,7 @@ Unlike other commands that accept a player ID, this command also accepts Player 
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Define which player to get all the units.
+    	Usage:		Defines which player to get all the units from.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -474,7 +474,7 @@ Unlike other commands that accept a player ID, this command also accepts Player 
     > killallunits 7
     	(Kill all units owned by Player 7)
     > killallunits 15
-    	(Kill all units owned by Player 15 (Player 15 usually are neutral mercenary camps.))
+    	(Kill all units owned by Player 15 (Player 15 usually owns the neutral mercenary camps.))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -518,7 +518,7 @@ Instantly kill all selected unit(s).
 ### 📝 Description: 
 {: .no_toc }
 Play an Animation for selected unit(s).
->Note: There are Walk, Attack, A to Z animations etc
+>Note: There are Walk, Attack, A to Z animations, etc.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -549,7 +549,7 @@ Play an Animation for selected unit(s).
 ### 📝 Description: 
 {: .no_toc }
 Remove an Animation from selected unit(s).
->Note: There are Walk, Attack, A to Z animations etc
+>Note: There are Walk, Attack, A to Z animations, etc.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -594,7 +594,7 @@ Remove a behavior from selected unit(s). Behaviors are generally found in `<CBeh
     > removebehavior MedivhArcaneBrillianceItem
     	(Remove Medivh's Arcane Brilliance Ability from selected units)
     > rmb PermaInvulnerable
-    	(No longer makes all selected units permanent Invulnerable)
+    	(No longer makes all selected units permanently invulnerable)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -680,7 +680,7 @@ Remove an effect from the center of the camera. Effects are generally found in `
     > removeeffectcamera DropUnderworldPowerupPersistent
     	(Remove Haunted Mines Skulls from camera location)
     > rmec UnderworldBossRootsCreatePersistent
-    	(Remove Haunted Mines's boss root animation from camera location)
+    	(Remove Haunted Mines' boss root animation from camera location)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -710,7 +710,7 @@ Remove a weapon (Basic Attack) from selected unit(s). Usually found in `<CWeapon
     > rmw AnaHeroWeapon
     	(Remove Ana's weapon from selected unit(s))
     > removeweapon DVaMechWeapon
-    	(Remove D.va mech mode's weapon from selected unit(s))
+    	(Remove D.Va mech mode's weapon from selected unit(s))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -734,14 +734,14 @@ Replace all selected units with the target unit.
     <TargetUnitId>
     	Required:	true
     	Type:		string
-    	Usage:		Define the selected units to be replaced with. You can get the id from <CUnit id="xxx"> in the game XML files.
+    	Usage:		Defines the unit that the selected units will be replaced with. You can get the id from <CUnit id="xxx"> in the game XML files.
 
 ### 💡 Examples:
 {: .no_toc }
     > rpu HeroRaynor
-    	(Replace all selected unit(s) to Raynor Hero.)
+    	(Replace all selected unit(s) with the Raynor Hero.)
     > replaceunit CatapultMinion
-    	(Replace all selected unit(s) to Catapult Minion.)
+    	(Replace all selected unit(s) with a Catapult Minion.)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -770,9 +770,9 @@ Send an Actor Message for selected unit(s). Generally from `<CActor*>`, the `<on
 ### 💡 Examples:
 {: .no_toc }
     > sendactormessage AnimPlay Spell Spell,A 0 -1.000000 -1.000000 1.000000 AsTimeScale
-    	(Play the A Spell animation, different on each hero)
+    	(Play the A Spell animation, which differs for each hero)
     > sam StatusIncrement StatusBarHide
-    	(Hide the status bar, HP bar)
+    	(Hide the status bar (HP bar))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -798,27 +798,27 @@ Spawn unit(s) at the center of the camera.
     <UnitId>
     	Required:	true
     	Type:		string
-    	Usage:		Define the unit to be spawned. You can get the id from <CUnit id="xxx"> in the game XML files.
+    	Usage:		Defines the unit to be spawned. You can get the id from <CUnit id="xxx"> in the game XML files.
     [Amount]
     	Required:	false
     	Type:		string
-    	Usage:		Define the amount of unit(s) to be spawned
+    	Usage:		Defines the amount of unit(s) to be spawned
     	Default:	1
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Define which player to own the unit that spawned.
+    	Usage:		Defines which player will own the spawned unit(s).
     	Default:	The player id of whoever used this command.
     [Scale]
     	Required:	false
     	Type:		float
-    	Usage:		Define scale of the unit(s) to be spawned. default size is 1.0
+    	Usage:		Defines the scale of the unit(s) to be spawned. The default size is 1.0
     	Default:	1
 
 ### 💡 Examples:
 {: .no_toc }
     > summon TownTownHallL2
-    	(Summon a tower structure to the player who used the command)
+    	(Summon a tower structure for the player who used the command)
     > summon HeroRaynor 3
     	(Summon 3 Raynor Hero units for the player who used the command)
     > summon HeroMalGanis 2 4
@@ -842,51 +842,51 @@ Spawn unit(s) at the center of the camera.
 
 ### 📝 Description: 
 {: .no_toc }
-Toggle autocast for abilities (including active hotbar 1-6 abilities), continuously issue an execute command.
+Toggle autocast for abilities (including active hotbar 1-6 abilities), continuously issuing an execute command.
 
 ![https://i.imgur.com/7h8c7eE.gif](https://i.imgur.com/7h8c7eE.gif)
 
-- Instant Abilites: Instant cast (e.g Varian Parry)
-- Area Target/skillshort Abilities: Target to mouse location (e.g Varian Lion Fang)
-- Unit Targeting Abilities: Target to the closest unit to the mouse location within 5 radius (e.g Varian Charge)
+- Instant Abilities: Instant cast (e.g Varian Parry)
+- Area Target/skillshot Abilities: Target to mouse location (e.g. Varian Lion's Fang)
+- Unit Targeting Abilities: Target to the closest unit to the mouse location within a radius of 5 (e.g Varian Charge)
 
 *Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some crazy effects.*
 
-Most of the time, for abilities that have cancel like Zeratul's Void Prison (`ZeratulVoidPrison`), You normally cannot cast multiple times using UI or hotkey R, due to it rebind to `VoidPrisonCancel`. This command however can bypass this limit as it issue the order directly without sending the cancel ability command order, so you can mass cast VP at ease.
+For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `VoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast VP with ease.
 
-You can enable up to 10 abilities at once, the parameter doc below cannot list that many. However adding too much may skip some cast due to the new order cancelling the previous not-yet-issued ones. You may want to experiment a bit.
+You can enable up to 10 abilities at once, although the parameter doc below cannot list that many. However, adding too many may cause some casts to be skipped, as new orders cancel previous not-yet-issued ones. You may want to experiment a bit.
 
->Note: It is a simple auto order issuing and will replace the current order, so some abilities auto cast may cause you hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units easier.
+>Note: It simply issues orders automatically and will replace the current order, so auto casting some abilities may make it hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units more easily.
 
->Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and require talents to unlock. For even crazier effect, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ult or triple varian banners.
+>Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and required talents. For even crazier effects, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ults or triple Varian banners.
 
 ### ⚙️ Parameters:
 {: .no_toc }
     [Ability1]
     	Required:	false
     	Type:		string
-    	Usage:		The Ability 1 to be auto casted
+    	Usage:		The Ability 1 to be auto cast
     	Default:	-
     [Ability2]
     	Required:	false
     	Type:		string
-    	Usage:		The Ability 2 to be auto casted
+    	Usage:		The Ability 2 to be auto cast
     	Default:	-
     [Ability3]
     	Required:	false
     	Type:		string
-    	Usage:		The Ability 3 to be auto casted
+    	Usage:		The Ability 3 to be auto cast
     	Default:	-
     [Ability4]
     	Required:	false
     	Type:		string
-    	Usage:		The Ability 4 to be auto casted
+    	Usage:		The Ability 4 to be auto cast
     	Default:	-
 
 ### 💡 Examples:
 {: .no_toc }
     > tac VarianBannerOfDalaran VarianBannerOfIronforge VarianBannerOfStormwind
-    	(Varian - Auto cast all banners (after using "selectalltalents" command ))
+    	(Varian - Auto cast all banners (after using "selectalltalent" command))
     > toggleautocast HanzoScatterArrow HanzoSonicArrow HanzoDragonsArrow
     	(Hanzo - Auto cast all basic abilities)
     > toggleautocast ZeratulCleave ZeratulBlinkStorm ZeratulSingularitySpike
@@ -963,7 +963,7 @@ Toggle unit ID display mode. When enabled, left-clicking a unit shows its ID on 
 Show or modify a selected unit's property, such as max health, regen, movement speed, etc.
 If `value` is not provided, the current property value is returned. If `value` is provided, the property is set accordingly.
 
-The `type` parameters accept either the `Type (int)` or `Type (string)` below.
+The `type` parameter accepts either the `Type (int)` or `Type (string)` below.
 
 | Type (int) | Type (string) | Galaxy file constant |
 |-|-|-|
@@ -1016,7 +1016,7 @@ The `type` parameters accept either the `Type (int)` or `Type (string)` below.
     > unitproperty 28
     	(Shows the base movement speed of selected units.)
     > unitproperty basemovementspeed 10
-    	(Set the base movement speed of selected units to 10. Note that base speed for heroes is 4.8398)
+    	(Set the base movement speed of selected units to 10. Note that the base speed for heroes is 4.8398)
 
 ### 🖼 UI Availability:
 {: .no_toc }

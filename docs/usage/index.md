@@ -1,7 +1,7 @@
 ---
 title: 💻 Usage
 nav_order: 2
-last_modified_date: Sat, 19 Sep 2026 23:25:02 GMT
+last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
 permalink: usage.html
 ---
 
@@ -19,7 +19,7 @@ Some commands have a UI counterpart that displays a menu of options and features
 |Utilities|LibUtilities.galaxy|LibUTIL|A library providing utility tools such as "Toggle Fog Of War", "Toggle UI", etc.|
 |Units|LibUnits.galaxy|LibUNIT|A library with commands related to selected units, such as kill, spawn, etc.|
 |Players|LibPlayers.galaxy|LibPLYR|Commands related to players, such as scoreboard, respawn timer, etc.|
-|Builder Mode|LibBuilderMode.galaxy|libBULM|A Builder Library that allows you to place objects anywhere in the map.|
-|FPS Mode|LibFPSMode.galaxy|libFPSM|A First Person Shooter like Library that allows you to see the map in first person camera.|
+|Builder Mode|LibBuilderMode.galaxy|libBULM|A Builder Library that allows you to place objects anywhere on the map.|
+|FPS Mode|LibFPSMode.galaxy|libFPSM|A First-Person Shooter-like library that allows you to see the map from a first-person camera.|
 |Free Camera Mode|LibFreeCameraMode.galaxy|libFRCM|Free Camera Mode allows you to change the angle of the camera easily.|
 |Funny Stuff|LibFunny.galaxy|libFUNY|Random useless stuff just for the lolz.|

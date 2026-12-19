@@ -29,7 +29,7 @@ This project provides extra functionality built on top of the original Try Mode,
 
   - Toggle cooldowns instantly without the built-in 0.5s delay
 
-  - Gain 1000 or more quest stacks every seconds
+  - Gain 1000 or more quest stacks every second
 
   - Modify your HP, Mana, Speed, Height, and Size
 
@@ -61,15 +61,15 @@ This project provides extra functionality built on top of the original Try Mode,
 
 Internally, there is a hidden debug menu. By forcing enable debug mode (`libCore_gv_dEBUGDebuggingEnabled`), you can now use it as well by pressing the hotkey `\` (backslash).
 
-It have various functionalities such as switch heroes, level, etc, which can save lots of time when get used to it. Here is a quick look:
+It has various functionalities such as switching heroes, setting levels, etc., which can save lots of time once you get used to it. Here is a quick look:
 
 ![debug menu](https://i.imgur.com/gPI9we8.png)
 
 ### QA Cheat Menu
 
-Base on the naming of the internal variables, I assume this is for QA testers. To use it, type `-devcheats` in the chat (on either Ally or All chats only).
+Based on the naming of the internal variables, I assume this is for QA testers. To use it, type `-devcheats` in the chat (on either Ally or All chats only).
 
->Note: In a recent commit, I have sync the `/` key with QA Cheat menu and Debug menu, which means the `/` key will open both debug and QA menu together. I am considering should I "de-sync" them.
+>Note: In a recent commit, I have synced the `/` key with the QA Cheat menu and Debug menu, which means the `/` key will open both the debug and QA menus together. I am considering whether I should "de-sync" them.
 
 Here is a quick look of the QA cheat menu:
 
@@ -109,7 +109,7 @@ Not to be confused with the official "Custom Games" game mode, it is still conne
 
 - [ ]  Create a Tool to generate a custom camera Object
 - [x]  Tools to patch the actual Try mode with live game data automatically
-- [ ]  Actually modify the map / Create a new map in SC2 Editor (Working in Progress)
+- [ ]  Actually modify the map / Create a new map in SC2 Editor (Work in Progress)
 - [x]  GitHub Release more `stormmaps` which patch the live maps such as Cursed Hollow or Infernal Shrines. (Completed. Check the [Release](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/releases) Page.)
 
 

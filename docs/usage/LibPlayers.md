@@ -1,7 +1,7 @@
 ---
 title: 📚 Players Library
 nav_order: 3
-last_modified_date: Sat, 19 Sep 2026 23:25:02 GMT
+last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
 parent: 💻 Usage
 ---
 
@@ -21,7 +21,7 @@ Commands related to players, such as scoreboard, respawn timer, etc.
 
 ### 📝 Description: 
 {: .no_toc }
-** ***DEPRECATED: Please use [`selectalltalent`](LibPlayers.md#-command-selectalltalent) command instead.*** **
+***DEPRECATED: Please use the [`selectalltalent`](LibPlayers.md#-command-selectalltalent) command instead.***
 
 Add all talents to a player.
 The `HeroId` can be either the ID of `<CHero id="xxx">`, which will add all of the talents from that hero to the player, or it can be `ALL`, which will add ALL the talents in the game to the player.
@@ -32,23 +32,23 @@ The `HeroId` can be either the ID of `<CHero id="xxx">`, which will add all of t
     <HeroId>
     	Required:	true
     	Type:		string
-    	Usage:		The talents from the Hero / all the talents in the game to be added from a player
+    	Usage:		The talents from the Hero / all the talents in the game to be added to a player
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to have the talent being added.
+    	Usage:		The target player id to add the talent to.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
     > aat Tyrande
-    	(Add all the talents from Tyrande to the player whoever uses the command)
+    	(Add all the talents from Tyrande to whoever uses the command)
     > addalltalent Firebat 2
     	(Add all the talents from Blaze to Player 2)
     > aat ALL
-    	(Add ALL the talents from the game to the player whoever uses the command)
+    	(Add ALL the talents from the game to whoever uses the command)
     > addalltalent ALL 10
-    	(Add ALL the talents from the game to the player 10)
+    	(Add ALL the talents from the game to Player 10)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -71,7 +71,7 @@ Add a specific amount of quest stacks to a player.
     <stacks>
     	Required:	true
     	Type:		integer
-    	Usage:		The amount of stack to be added for a player
+    	Usage:		The amount of stacks to be added to a player
     [PlayerId]
     	Required:	false
     	Type:		integer
@@ -111,7 +111,7 @@ Add a talent to a player, generally found in `<CTalent id="xxxx">`.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to have the talent being added.
+    	Usage:		The target player id to add the talent to.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -119,7 +119,7 @@ Add a talent to a player, generally found in `<CTalent id="xxxx">`.
     > addtalent MedivhForceOfWillArcaneExplosion
     	(Add Medivh's Arcane Explosion Talent to whoever uses this command)
     > adt MalfurionCelestialAlignment 2
-    	(add Malfurion's Celestial Alignment Talent to Player 2)
+    	(Add Malfurion's Celestial Alignment Talent to Player 2)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -209,7 +209,7 @@ Disable AI for a player.
 ### 💡 Examples:
 {: .no_toc }
     > disai
-    	(Disable AI for whoever use this command)
+    	(Disable AI for whoever uses this command)
     > disai 10
     	(Disable AI for Player 10)
     > disableai 2
@@ -275,7 +275,7 @@ Enable AI for a player.
 ### 💡 Examples:
 {: .no_toc }
     > enai
-    	(Enable AI for whoever use this command)
+    	(Enable AI for whoever uses this command)
     > enai 10
     	(Enable AI for Player 10)
     > enableai 2
@@ -359,7 +359,7 @@ The `SourceId` is an integer with the following values:
 ### 💡 Examples:
 {: .no_toc }
     > xp 10
-    	(Grant 10 xp to whoever use this command)
+    	(Grant 10 xp to whoever uses this command)
     > experience 100 6
     	(Grant 100 xp to Player 6)
     > experience 100 1 2
@@ -386,14 +386,14 @@ The `CatalogReference` string consists of three parts: `<Category Type>,<Categor
   - `C` (Catalog)
   - `Behavior` (Type) `<-- This One`
   - `Buff` (Sub-Type)
-  - The value is the second "Capitalised Word": `Behavior`. Similarly, `CAbilEffectInstant`, the value will be `Abil`, `CValidatorPlayerTalent` will be `Validator`.
+  - The value is the second "Capitalized Word": `Behavior`. Similarly, for `CAbilEffectInstant` the value will be `Abil`, and for `CValidatorPlayerTalent` it will be `Validator`.
 - `<Category Entry>`: The ID of the target Category. (`id="xxx"`)
 - `<Catalog Field Path>`: The field path of the targeted `<Category Entry>`.
   - Nested levels use `.` for representation. If the target field is not `value="xxx"`, it must also be nested.
-  - Arrays uses `[n]` to specify the numeric order
-  - If an entry can exist multiple times with different index such as `<Flags>`, use `[Index]`, such as `Flags[AllowSelfCast]`
+  - Arrays use `[n]` to specify the numeric order
+  - If an entry can exist multiple times with different indexes, such as `<Flags>`, use `[Index]`, such as `Flags[AllowSelfCast]`
 
-Therefore, consider the following XML (extracted from `wizarddata.xml`, Li ming's data file):
+Therefore, consider the following XML (extracted from `wizarddata.xml`, Li-Ming's data file):
 ```xml
 <?xml version="1.0" encoding="us-ascii"?>
 <Catalog>
@@ -412,7 +412,7 @@ Therefore, consider the following XML (extracted from `wizarddata.xml`, Li ming'
 ```
 To get a reference to her basic attack range, the `CatalogReference` string will be `Weapon,HeroWizardWeapon,Range`
 
-Another Example: (Extracted from `firebat.xml`, Blaze's Data file)
+Another Example: (Extracted from `firebat.xml`, Blaze's data file)
 ```xml
 <?xml version="1.0" encoding="us-ascii"?>
 <Catalog>
@@ -510,12 +510,12 @@ To get a reference to the armor value against Structures, the `CatalogReference`
 
 ### 📝 Description: 
 {: .no_toc }
-Directly modify a Catalog value (a.k.a XMLs) for a player in runtime.
+Directly modify a Catalog value (a.k.a. XML data) for a player at runtime.
 
-For how to obtain and construct `CatalogReference`, Please refer to the [`getcatalog`](LibPlayers.md#-command-getcatalog) command.
+For how to obtain and construct `CatalogReference`, please refer to the [`getcatalog`](LibPlayers.md#-command-getcatalog) command.
 
 **Caveats:**
- - Some of the fields are READ-ONLY, meaning it cannot be modified, e.g `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh Raven). This would require an override to the XML instead (see [modding.md](modding.md)).
+ - Some of the fields are READ-ONLY, meaning they cannot be modified, e.g `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh's Raven form). This would require an override to the XML instead (see [modding.md](modding.md)).
  - The catalog modification is applied after parental inheritance, meaning it is not possible to modify a parent (`parent="xxx"`) and have the change apply to all child catalogs. You must apply it to each child catalog individually.
  - It is not possible to "create" a value that does not exist after the map has loaded. Only existing values (after inheriting from a parent) can be modified.
 
@@ -546,7 +546,7 @@ For how to obtain and construct `CatalogReference`, Please refer to the [`getcat
     > mcl Weapon,StukovHeroWeapon,Period 0.0625
     	(Modify Stukov's Basic Attack speed to 16 (1 second performs 16 attacks = 0.0625 period per AA) for whoever uses this command)
     > mcl Weapon,ChromieHeroWeapon,Effect WizardWeaponLaunchSwitch
-    	(Modify Chromie's Basic Attack to behave like Li-ming's Basic Attack (Shooting a Purple Missile) for whoever uses this command)
+    	(Modify Chromie's Basic Attack to behave like Li-Ming's Basic Attack (Shooting a Purple Missile) for whoever uses this command)
     > mcl Behavior,DehakaDarkSwarm,Modification.StateFlags[SuppressCollision] 0 2
     	(Modify Dehaka's Dark Swarm to no longer suppress collision when active (units can no longer pass through each other) for Player 2)
 
@@ -570,9 +570,9 @@ For how to obtain and construct `CatalogReference`, please refer to the [`getcat
 
 This is similar to the [`modifycatalog`](LibPlayers.md#-command-modifycatalog) command, but uses the `CatalogFieldValueSet()` function directly. If the regular `modifycatalog` command does not work, try this one.
 
-> Note: This command format is a bit different from the `modifycatalog` command, as it does not require the `CatalogReference` to be separated by comma. Instead, it is separated by space.
+> Note: This command format is a bit different from the `modifycatalog` command, as it does not require the `CatalogReference` to be separated by commas. Instead, it is separated by spaces.
 
-> Note: due to unknown reason, `<CItemClass>` and `<CItemContainer>` currently does not work with this command.
+> Note: Due to an unknown reason, `<CItemClass>` and `<CItemContainer>` currently do not work with this command.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -609,7 +609,7 @@ This is similar to the [`modifycatalog`](LibPlayers.md#-command-modifycatalog) c
     > mcv Weapon StukovHeroWeapon Period 0.0625
     	(Modify Stukov's Basic Attack speed to 16 (1 second performs 16 attacks = 0.0625 period per AA) for whoever uses this command)
     > mcv Weapon ChromieHeroWeapon Effect WizardWeaponLaunchSwitch
-    	(Modify Chromie's Basic Attack to behave like Li-ming's Basic Attack (Shooting a Purple Missile) for whoever uses this command)
+    	(Modify Chromie's Basic Attack to behave like Li-Ming's Basic Attack (Shooting a Purple Missile) for whoever uses this command)
     > mcv Behavior DehakaDarkSwarm Modification.StateFlags[SuppressCollision] 0 2
     	(Modify Dehaka's Dark Swarm to no longer suppress collision when active (units can no longer pass through each other) for Player 2)
 
@@ -646,11 +646,11 @@ The `HeroId` can be either the ID of `<CHero id="xxx">`, which will remove all o
 ### 💡 Examples:
 {: .no_toc }
     > rmat Tyrande
-    	(Remove all the talents from Tyrande from the player whoever uses the command)
+    	(Remove all the talents from Tyrande from whoever uses the command)
     > removealltalent Firebat 2
     	(Remove all the talents from Blaze from Player 2)
     > rmat ALL
-    	(Remove ALL the talents from the game from the player whoever uses the command)
+    	(Remove ALL the talents from the game from whoever uses the command)
     > removealltalent ALL 10
     	(Remove ALL the talents from the game from Player 10)
 
@@ -675,7 +675,7 @@ Remove a specific amount of quest stacks from a player.
     <stacks>
     	Required:	true
     	Type:		integer
-    	Usage:		The amount of stack to be removed from a player
+    	Usage:		The amount of stacks to be removed from a player
     [PlayerId]
     	Required:	false
     	Type:		integer
@@ -715,7 +715,7 @@ Remove a talent from a player, generally found in `<CTalent id="xxxx">`.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to have the talent being removed.
+    	Usage:		The target player id to remove the talent from.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -773,11 +773,11 @@ Modify the respawn point for a player. Either at the current camera location or 
     <Action>
     	Required:	true
     	Type:		string
-    	Usage:		Choose the action of the command. (set = set the respawn location at camera location, reset = reset all respawn location)
+    	Usage:		Choose the action of the command. (set = set the respawn location at camera location, reset = reset all respawn locations)
     [PlayerId/all]
     	Required:	false
     	Type:		integer/string
-    	Usage:		Set the player id for the spawn modification to take effect, use "all" for all players.
+    	Usage:		The player id for the respawn modification to take effect; use "all" for all players.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
@@ -846,15 +846,15 @@ Select all talents for a player. Ever wonder what a Q and AA build Zeratul at th
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to have the talent being selected.
+    	Usage:		The target player id to select the talents for.
     	Default:	The player id of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
     > sat
-    	(Select all the talents for player whoever uses the command)
+    	(Select all the talents for whoever uses the command)
     > selectalltalent
-    	(Select all the talents for player whoever uses the command)
+    	(Select all the talents for whoever uses the command)
     > sat 6
     	(Select all the talents for player 6)
     > selectalltalent 6
@@ -920,7 +920,7 @@ Set the in-game overlay (e.g., the golden overlay for Uther's Divine Shield).
     > sol Cutscenes/GameUI_InvulnerableOverlay.StormCutscene
     	(Set the overlay to "Invulnerable", e.g Divine Shield / Sanctification.)
     > setoverlay cutscenes\gameui_gorgeoverlay.stormcutscene
-    	(Set the overlay to Stitches Gorge.)
+    	(Set the overlay to Stitches' Gorge.)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -938,8 +938,8 @@ Set the in-game overlay (e.g., the golden overlay for Uther's Divine Shield).
 {: .no_toc }
 Set the score for the scoreboard (some values are visible on the Tab screen). Useful when testing talents that interact with scoreboard values, such as Zagara's Infest.
 >Note: The Infest internal function is capped at `524%` (maximum fixed value); further details are out of scope here.
-You can obtain these FIELDs from `ScoreValueData.xml` in `heroesdata.stormmod`
->Note: Some fields uses Integer and some uses Fixed. However because this function is unified using `PlayerScoreValueSetFromInt()`, all decimals will be removed. As such, the max value for fixed is `524287` and `2147483647` for Integer. This limitation might change later.
+You can obtain these fields from `ScoreValueData.xml` in `heroesdata.stormmod`
+>Note: Some fields use Integer and some use Fixed. However, because this function is unified using `PlayerScoreValueSetFromInt()`, all decimals will be removed. As such, the max value for fixed is `524287` and `2147483647` for Integer. This limitation might change later.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -960,11 +960,11 @@ You can obtain these FIELDs from `ScoreValueData.xml` in `heroesdata.stormmod`
 ### 💡 Examples:
 {: .no_toc }
     > setscore HeroDamage 0
-    	(Set the field "Hero Damage" to 0 for the player who use this command.)
+    	(Set the field "Hero Damage" to 0 for the player who uses this command.)
     > score SoloKill 524287
-    	(Set the field "Kills" to 5242873 for the player who use this command)
+    	(Set the field "Kills" to 524287 for the player who uses this command)
     > score Healing 1000 2
-    	(Set the field "Healing" to 1000 for the player 2)
+    	(Set the field "Healing" to 1000 for Player 2)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -995,7 +995,7 @@ Toggle AI for a player.
 ### 💡 Examples:
 {: .no_toc }
     > togai
-    	(Toggle AI for whoever use this command)
+    	(Toggle AI for whoever uses this command)
     > togai 10
     	(Toggle AI for Player 10)
     > toggleai 2
@@ -1047,7 +1047,7 @@ Toggle mass quest completion mode, granting stacks every game tick (0.0625s) for
 
 ### 📝 Description: 
 {: .no_toc }
-Toggle whether to pause the game when viewing talents, similar to heroes tutorial.
+Toggle whether to pause the game when viewing talents, similar to the Heroes tutorial.
 
 ### ⚙️ Parameters:
 {: .no_toc }

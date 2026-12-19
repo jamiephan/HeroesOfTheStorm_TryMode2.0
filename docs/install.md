@@ -86,14 +86,14 @@ You may use the symlink util in this repo. Please refer to the [symlink tool for
 
 ---
 
-## Run the `.stormmap` file directly (❌ Not recomanded)
+## Run the `.stormmap` file directly (❌ Not recommended)
 
 
 {: .warning }
-> This installation method is not recommanded. Put kept here for documantation purpose.
+> This installation method is not recommended. But kept here for documentation purpose.
 
 
-> Note: Using the two command lines (obviously change the executable as well) method below might work in Linux or MacOS, but I haven't test it out.
+> Note: Using the two command lines (obviously change the executable as well) method below might work in Linux or MacOS, but I haven't tested it out.
 
 **Important**: Using the methods in this section will cause stuff such as heroes talent will not be loaded.
 
@@ -125,9 +125,9 @@ These maps will automatically include additional functionalities provided in thi
 
     ![Look for another app](https://i.imgur.com/XJ0oiub.png)
 
-5. Locate the `HeroesSwitcher_64.exe`, usually in `Heroes of the Storm/Support64/` folder.
+5. Locate the `HeroesSwitcher_x64.exe`, usually in `Heroes of the Storm/Support64/` folder.
 
-    ![Locate HeroesSwitcher_64.exe](https://i.imgur.com/AZTp2Kw.png)
+    ![Locate HeroesSwitcher_x64.exe](https://i.imgur.com/AZTp2Kw.png)
 
 6. Double Click on the file and load the map:
 
@@ -176,7 +176,7 @@ Now that you can simply run:
 
 `"path/to/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap`
 
-(e.g `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap"`)
+(e.g `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap`)
 
 For even better, you can add `path/to/Heroes of the Storm/Support64/` into your `%PATH%` environment variable, so that your command can be reduced to `HeroesSwitcher_x64.exe trymode20.stormmap`.
 

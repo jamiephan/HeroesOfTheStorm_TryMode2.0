@@ -123,7 +123,7 @@ The `path` is relative to `base.stormdata`. If you place it in `(10)trymemode.st
 
 To automate this process, use the [Build XML tool](tools.md#tool---automatically-generate-gamedataxml).
 
-Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, you should see Maive's Q Damage is skyrocketed with no cooldown:
+Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, you should see Maiev's Q Damage is skyrocketed with no cooldown:
 
 ![Maiev Q Damage](https://i.imgur.com/yHJjpeo.png)
 
@@ -136,7 +136,7 @@ Modifications of Galaxy files in (`./(10)trymemode.stormmap/base.stormdata/Modul
 The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.stormdata/Modules/` and can be opened in SC2 Editor. However, due to compatibility issues between SC2 Editor and Heroes (some functions and variables do not exist in both environments, or have incompatible signatures)
 
 {: .warning }
-> Do not apply the following instructions for `LibModuleLoader.galaxy` or `Module Loader` in SC2 Editor, this will break the entire modding setup.**
+> Do not apply the following instructions for `LibModuleLoader.galaxy` or `Module Loader` in SC2 Editor, this will break the entire modding setup.
 
 ### Modification
 
@@ -200,7 +200,7 @@ To add the Heroes Specific script:
 3. Type in the Heroes Code you want, Please also do check the parameter type and adding a semi-colon at the end (Note: It can also include the variables from Sc2Editor, such as `lv_*` for local variable and `gv_*` for global variable): 
   ![deal-step-3](https://i.imgur.com/ZXAT6DT.png)
 
-4. Add `//_heroes_replace//` before the custom script: 
+4. Add `//_heroes_replace_//` before the custom script: 
   ![deal-step-4](https://i.imgur.com/faiq3Qt.png)
 
 5. Please see the [save section](#save-the-galaxy-file) below:
@@ -211,7 +211,7 @@ To add the Heroes Specific script:
 
 > Please see [tools.md](tools.md#tool---patching-libraries) for more details.
 
-1. When saving the galaxy file, Use use the "Export" functionality by going view script or Ctrl + F11: 
+1. When saving the galaxy file, use the "Export" functionality by going view script or Ctrl + F11: 
   ![save-step-1](https://i.imgur.com/w7gk6Ym.png) 
   ![save-step-1-1](https://i.imgur.com/J5klmRW.png)
 
@@ -225,7 +225,7 @@ To add the Heroes Specific script:
 
 #### Manually modifying for heroes compatibility
 
-This sections demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor when exporting, allows for custom heroes functionalities.
+This section demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor when exporting, allowing for custom heroes functionalities.
 
 1. When Save, Use the Export Functionality by going view script or Ctrl + F11: 
   ![manual-step-1](https://i.imgur.com/w7gk6Ym.png) 
@@ -245,7 +245,7 @@ This sections demonstrates how to remove the `//_heroes_replace_//` in SC2 Edito
 
 ### Error and Debugging
 
-If you encounter stuff like this, mostly likely you have error on your galaxy files:
+If you encounter stuff like this, most likely you have error on your galaxy files:
 
 ![Map script error](https://i.imgur.com/cjXbq07.jpg)
 
@@ -257,15 +257,15 @@ It is currently not possible to open the Heroes-specific debug menu as in SC2. T
 
 ## Edit the Asset files
 
-Generally, you can replace any in game assets with your own. The game will priorities loading your own asset over the internal ones if they have the same file name.
+Generally, you can replace any in game assets with your own. The game will prioritize loading your own asset over the internal ones if they have the same file name.
 
-For example, the try mode 2.0 custom loading screen image is placed the under `(10)trymemode.stormmap/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`, which is to replace the default in-game file: heroes.`stormmod/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`. Note that the path under `base.stormassets` must be the same.
+For example, the try mode 2.0 custom loading screen image is placed under `(10)trymemode.stormmap/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`, which is to replace the default in-game file: `heroes.stormmod/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`. Note that the path under `base.stormassets` must be the same.
 
 You can use this to replace other assets such as `*.dds` (texture), `*.m3` (models) and `*.ogg` (sound/music files).
 
 ### Editing Asset Files (.dds)
 
-I recommend using a plugin [NVIDIA Texture Tools for Adobe PhotoShop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop) to do edit the .dds files with Photoshop. 
+I recommend using a plugin [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop) to edit the .dds files with Photoshop. 
 
 > Note: When saving, remember to choose `No MIP maps` inside the `MIP Map Generation` section. 
 
