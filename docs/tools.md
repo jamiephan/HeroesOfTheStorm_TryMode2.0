@@ -1,7 +1,7 @@
 ---
 title: 🛠️ Tools and Utilities
 nav_order: 4
-last_modified_date: 2026-05-09 20:00:00
+last_modified_date: 2026-12-19 14:50:00
 ---
 
 # 🛠️ Tools and Utilities
@@ -94,6 +94,39 @@ This tool automatically generates `GameData.XML` under `./(10)trymemode.stormmap
 
 {: .note }
 >Note: It **will ignore** any files that do not end with `.xml` (case-insensitive) and **does not** validate XML syntax.
+
+---
+
+### Tool - Build Patched Stormmaps
+
+**Command**: `npm run build:stormmap`
+
+Downloads maps from [HeroesOfTheStorm_S2MA](https://github.com/jamiephan/HeroesOfTheStorm_S2MA) (`default`) or [HeroesOfTheStorm_AIMaps](https://github.com/jamiephan/HeroesOfTheStorm_AIMaps) (AI compositions) and patches them with Try Mode 2.0.
+
+Compositions: `default` (original map), `spectator` (5 AI vs 5 AI) or `XvY` (`X` players on your team including you, vs `Y` enemy AI).
+
+Output files are named `{map}-patch-{composition}-{YYYYMMDD_HHmmSS}.stormmap`.
+
+{: .important }
+> Run `npm run build:xml` at least once before using this tool.
+
+Without options it asks for the maps, compositions and output folder interactively. To skip a question, pass the option after `--`:
+
+| Option | Alias | Description |
+|-|-|-|
+| `--maps <list>` | `-m` | Comma separated map names, or `all` |
+| `--compositions <list>` | `-c` | Comma separated compositions, or `all` |
+| `--output <folder>` | `-o` | Folder to save the patched stormmaps to |
+
+```bash
+npm run build:stormmap -- -m Battlefield of Eternity,Garden of Terror -c default,spectator,1v1 -o ./output
+```
+
+{: .note }
+> The `--` is required. Without it, npm reads the options itself instead of passing them to the tool.
+
+{: .tip }
+> To install the patched stormmaps with a UI conveniently, use [Try Mode 2.0 Installer](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0Installer).
 
 ---
 

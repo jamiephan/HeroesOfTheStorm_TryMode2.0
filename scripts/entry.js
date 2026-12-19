@@ -77,6 +77,16 @@ const SCRIPT_MAPPING = {
     watch: null,
   },
 
+  // Stormmap Commands
+  stormmap: {
+    script: {
+      fn: async () => {
+        await (await import("./shared/buildStormmap.js")).default();
+      },
+    },
+    watch: null,
+  },
+
   // Showcase Doc Commands
   showcasedoc: {
     script: {
