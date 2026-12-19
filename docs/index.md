@@ -1,7 +1,7 @@
 ---
 title: 🏠 Home
 nav_order: 0
-last_modified_date: 2026-05-09 20:00:00
+last_modified_date: 2026-12-19 16:50:00
 ---
 
 # Heroes of the Storm - Try Mode 2.0
@@ -41,7 +41,7 @@ This project provides extra functionality built on top of the original Try Mode,
 
   - *and more...*
 
-- Advanced Stuff:
+- Advanced stuff:
 
   - Data mine and view hidden or unavailable skins, mounts, voice lines, emojis, abilities, art, and more
 
@@ -69,9 +69,9 @@ It has various functionalities such as switching heroes, setting levels, etc., w
 
 Based on the naming of the internal variables, I assume this is for QA testers. To use it, type `-devcheats` in the chat (on either Ally or All chats only).
 
->Note: In a recent commit, I have synced the `/` key with the QA Cheat menu and Debug menu, which means the `/` key will open both the debug and QA menus together. I am considering whether I should "de-sync" them.
+>Note: In a recent commit, I have synced the `\` key with the QA Cheat menu and Debug menu, which means the `\` key will open both the debug and QA menus together. I am considering whether I should "de-sync" them.
 
-Here is a quick look of the QA cheat menu:
+Here is a quick look at the QA cheat menu:
 
 ![QA cheat menu](https://i.imgur.com/lrg8G3M.png)
 
@@ -87,7 +87,7 @@ Try Mode 2.0 aims to add extra functionality to the original Try Mode and provid
 
 ### Can I get banned from using it?
 
-The Try Mode 2.0 (including the in-game official's one and tutorial maps) runs on your computer locally (offline) without connecting to Blizzard's server, therefore it is **not possible** to, for example, level up your account, gain gold and loot boxes, alter Match History, or carry altered files into other online maps or modes, including Custom Games.
+The Try Mode 2.0 (including the official in-game one and tutorial maps) runs on your computer locally (offline) without connecting to Blizzard's server, therefore it is **not possible** to, for example, level up your account, gain gold and loot boxes, alter Match History, or carry altered files into other online maps or modes, including Custom Games.
 
 Strictly speaking, Blizzard can ban users for doing so. However, there is not a single known instance of this occurring, despite multiple instances of side-loading being shown on the official Forums and Subreddit — to which Blizzard even replied (on unrelated topics). The loaded map runs offline and cannot interact with other online maps or modes.
 
@@ -108,7 +108,7 @@ Not to be confused with the official "Custom Games" game mode, it is still conne
 ## Project TODOs:
 
 - [ ]  Create a Tool to generate a custom camera Object
-- [x]  Tools to patch the actual Try mode with live game data automatically
+- [x]  Tools to patch the actual Try Mode with live game data automatically
 - [ ]  Actually modify the map / Create a new map in SC2 Editor (Work in Progress)
 - [x]  GitHub Release more `stormmaps` which patch the live maps such as Cursed Hollow or Infernal Shrines. (Completed. Check the [Release](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/releases) Page.)
 

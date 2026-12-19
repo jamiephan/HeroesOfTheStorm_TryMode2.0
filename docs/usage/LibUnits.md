@@ -1,7 +1,7 @@
 ---
 title: 📚 Units Library
 nav_order: 2
-last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
+last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
 parent: 💻 Usage
 ---
 
@@ -33,7 +33,7 @@ Add a behavior to selected unit(s). Behaviors are generally found in `<CBehavior
 ### 💡 Examples:
 {: .no_toc }
     > addbehavior MedivhArcaneBrillianceItem
-    	(Add Medivh's Arcane Brilliance Ability to selected units)
+    	(Add Medivh's Arcane Brilliance talent to selected units)
     > adb PermaInvulnerable
     	(Make all selected units permanently invulnerable)
 
@@ -70,7 +70,7 @@ Add an effect to selected unit(s). Effects are generally found in `<CEffect*>`, 
     > addeffect StormSuicide
     	(Kill all selected units (self-destruct))
     > ade MedivhPolyBombPersistent
-    	(Apply Medivh's Polybomb to all selected units)
+    	(Apply Medivh's Poly Bomb to all selected units)
     > ade GreymaneCursedBulletDamagePercentDamage 5
     	(Make all selected units hit by Greymane's Cursed Bullet (damage) 5 times in a row.)
 
@@ -84,7 +84,7 @@ Add an effect to selected unit(s). Effects are generally found in `<CEffect*>`, 
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`addeffectcamera` | `adec`) `<EffectId>` `[amount]` `[PlayerID]`
+(`addeffectcamera` | `adec`) `<EffectId>` `[amount]` `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -101,11 +101,11 @@ Add an effect to the center of the camera. Effects are generally found in `<CEff
     	Type:		integer
     	Usage:		Defines the amount of effects to be added to the center of the camera.
     	Default:	1
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the effect owner
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -128,7 +128,7 @@ Add an effect to the center of the camera. Effects are generally found in `<CEff
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`addweapon` | `adw`) `<WeaponID>`
+(`addweapon` | `adw`) `<WeaponId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -136,7 +136,7 @@ Add a weapon (Basic Attack) to selected unit(s). Usually found in `<CWeapon* id=
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <WeaponID>
+    <WeaponId>
     	Required:	true
     	Type:		string
     	Usage:		The ID of the weapon
@@ -176,7 +176,7 @@ Changes ownership of the selected unit(s).
 {: .no_toc }
     > changeunitownership 1
     	(Change ownership of all selected units to Player 1)
-    > cuo
+    > cuo 6
     	(Change all selected units' ownership to Player 6)
 
 ### 🖼 UI Availability:
@@ -224,7 +224,7 @@ Clear all summoned unit(s) (spawned via the [summon](LibUnits.md#-command-summon
 
 >Note: Due to memory limitations, only the **last 500 summoned units** can be removed with this command. Older units will not be affected. To remove ALL summoned units, either respec your hero or restart the game.
 
->Self note: Each `MaxPlayer[16][100]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used.
+>Self note: Each `MaxPlayer[16][500]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -232,7 +232,7 @@ Clear all summoned unit(s) (spawned via the [summon](LibUnits.md#-command-summon
     	Required:	false
     	Type:		integer
     	Usage:		Defines which player's summoned unit(s) to clear.
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -345,7 +345,7 @@ Get all selected units from a specific player.
     	Required:	false
     	Type:		integer
     	Usage:		Defines which player to get all the units from.
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -368,7 +368,7 @@ Get all selected units from a specific player.
 
 ### 📝 Description: 
 {: .no_toc }
-Gets the Ownership (Player ID) of selected unit(s).
+Get the ownership (Player ID) of selected unit(s).
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -377,9 +377,9 @@ Gets the Ownership (Player ID) of selected unit(s).
 ### 💡 Examples:
 {: .no_toc }
     > guo
-    	(Gets the Ownership (Player ID) of selected unit(s).)
+    	(Get the ownership (Player ID) of selected unit(s).)
     > getunitownership
-    	(Gets the Ownership (Player ID) of selected unit(s).)
+    	(Get the ownership (Player ID) of selected unit(s).)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -403,7 +403,7 @@ Get all units owned by a specific player.
     	Required:	false
     	Type:		integer
     	Usage:		Defines which player to get all the units from.
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -457,15 +457,15 @@ Get all weapons (Basic Attack) from selected unit(s). Usually found in `<CWeapon
 {: .no_toc }
 Kill all units owned by a specific player.
 Unlike other commands that accept a player ID, this command also accepts Player 0 (Neutral).
->Note: In most maps, the Core is owned by Player 11 (left team) and Player 12 (right team). Killing it will instantly destroy the core and end the game.
+>Note: In most maps, the Core is owned by Player 11 (left team) and Player 12 (right team). Killing all units of Player 11 or 12 will instantly destroy that team's Core and end the game.
 
 ### ⚙️ Parameters:
 {: .no_toc }
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		Defines which player to get all the units from.
-    	Default:	The player id of whoever used this command.
+    	Usage:		Defines which player's units to kill.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -530,7 +530,7 @@ Play an Animation for selected unit(s).
 ### 💡 Examples:
 {: .no_toc }
     > playanimation Attack
-    	(Play the Attack Animation for selected unit(s))
+    	(Play the Attack animation for selected unit(s))
     > pa Walk
     	(Play the Walk animation for selected unit(s))
 
@@ -561,7 +561,7 @@ Remove an Animation from selected unit(s).
 ### 💡 Examples:
 {: .no_toc }
     > removeanimation Attack
-    	(Stop the Attack Animation for selected unit(s))
+    	(Stop the Attack animation for selected unit(s))
     > rma Walk
     	(Stop the Walk animation for selected unit(s))
 
@@ -592,7 +592,7 @@ Remove a behavior from selected unit(s). Behaviors are generally found in `<CBeh
 ### 💡 Examples:
 {: .no_toc }
     > removebehavior MedivhArcaneBrillianceItem
-    	(Remove Medivh's Arcane Brilliance Ability from selected units)
+    	(Remove Medivh's Arcane Brilliance talent from selected units)
     > rmb PermaInvulnerable
     	(No longer makes all selected units permanently invulnerable)
 
@@ -611,7 +611,7 @@ Remove a behavior from selected unit(s). Behaviors are generally found in `<CBeh
 ### 📝 Description: 
 {: .no_toc }
 Remove collision for selected unit(s).
->Note: This may conflict with non-collision units such as Medivh's Raven form. Avoid using this command on those units.
+>Note: Units that already have no collision (such as Medivh's Raven form) are unaffected.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -620,9 +620,9 @@ Remove collision for selected unit(s).
 ### 💡 Examples:
 {: .no_toc }
     > rmcol
-    	(Disable Collision for selected unit(s).)
+    	(Remove collision for selected unit(s).)
     > removecollision
-    	(Disable Collision for selected unit(s).)
+    	(Remove collision for selected unit(s).)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -650,7 +650,7 @@ Remove an effect from selected unit(s). Effects are generally found in `<CEffect
 ### 💡 Examples:
 {: .no_toc }
     > removeeffect MedivhPolyBombPersistent
-    	(Remove Medivh's Polybomb effect from selected unit(s))
+    	(Remove Medivh's Poly Bomb effect from selected unit(s))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -692,7 +692,7 @@ Remove an effect from the center of the camera. Effects are generally found in `
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`removeweapon` | `rmw`) `<WeaponID>`
+(`removeweapon` | `rmw`) `<WeaponId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -700,7 +700,7 @@ Remove a weapon (Basic Attack) from selected unit(s). Usually found in `<CWeapon
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <WeaponID>
+    <WeaponId>
     	Required:	true
     	Type:		string
     	Usage:		The ID of the weapon
@@ -808,7 +808,7 @@ Spawn unit(s) at the center of the camera.
     	Required:	false
     	Type:		integer
     	Usage:		Defines which player will own the spawned unit(s).
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
     [Scale]
     	Required:	false
     	Type:		float
@@ -818,15 +818,15 @@ Spawn unit(s) at the center of the camera.
 ### 💡 Examples:
 {: .no_toc }
     > summon TownTownHallL2
-    	(Summon a tower structure for the player who used the command)
+    	(Summon a Fort structure for the player who used the command)
     > summon HeroRaynor 3
     	(Summon 3 Raynor Hero units for the player who used the command)
     > summon HeroMalGanis 2 4
-    	(Summon 2 Mal'Ganis Hero units for player 4)
+    	(Summon 2 Mal'Ganis Hero units for Player 4)
     > sum JungleGraveGolemDefender 2 1 0.5
-    	(Summon 2 boss golems for player 1 with the unit scale to 0.5 (half the size))
+    	(Summon 2 boss golems for Player 1 with the unit scale set to 0.5 (half the size))
     > sum CatapultMinion 10 5 2
-    	(Summon 10 Catapult Minions for player 5 with the unit scale to 2 (double the size))
+    	(Summon 10 Catapult Minions for Player 5 with the unit scale set to 2 (double the size))
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -846,15 +846,15 @@ Toggle autocast for abilities (including active hotbar 1-6 abilities), continuou
 
 ![https://i.imgur.com/7h8c7eE.gif](https://i.imgur.com/7h8c7eE.gif)
 
-- Instant Abilities: Instant cast (e.g Varian Parry)
-- Area Target/skillshot Abilities: Target to mouse location (e.g. Varian Lion's Fang)
-- Unit Targeting Abilities: Target to the closest unit to the mouse location within a radius of 5 (e.g Varian Charge)
+- Instant Abilities: Instant cast (e.g. Varian Parry)
+- Area Target/Skillshot Abilities: Targets the mouse location (e.g. Varian Lion's Fang)
+- Unit Targeting Abilities: Targets the closest unit to the mouse location within a radius of 5 (e.g. Varian Charge)
 
 *Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some crazy effects.*
 
-For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `VoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast VP with ease.
+For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `ZeratulVoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast Void Prison with ease.
 
-You can enable up to 10 abilities at once, although the parameter doc below cannot list that many. However, adding too many may cause some casts to be skipped, as new orders cancel previous not-yet-issued ones. You may want to experiment a bit.
+You can enable up to 10 abilities at once, although the parameter doc below cannot list that many. However, adding too many may cause some casts to be skipped, as new orders cancel previously queued orders that have not executed yet. You may want to experiment a bit.
 
 >Note: It simply issues orders automatically and will replace the current order, so auto casting some abilities may make it hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units more easily.
 
@@ -967,7 +967,7 @@ The `type` parameter accepts either the `Type (int)` or `Type (string)` below.
 
 | Type (int) | Type (string) | Galaxy file constant |
 |-|-|-|
-| 0 | life | c_unitLife |
+| 0 | life | c_unitPropLife |
 | 1 | lifepercent | c_unitPropLifePercent |
 | 2 | lifemax | c_unitPropLifeMax |
 | 3 | liferegen | c_unitPropLifeRegen |

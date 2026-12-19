@@ -1,7 +1,7 @@
 ---
 title: 📚 Utilities Library
 nav_order: 1
-last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
+last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
 parent: 💻 Usage
 ---
 
@@ -17,7 +17,7 @@ A library providing utility tools such as "Toggle Fog Of War", "Toggle UI", etc.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`addmarker` | `marker`) `<MarkerID>`
+(`addmarker` | `marker`) `<MarkerId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -25,10 +25,10 @@ Add a marker at the position of the first selected unit.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <MarkerID>
+    <MarkerId>
     	Required:	true
     	Type:		integer
-    	Usage:		Defines the Marker ID to be added (up to 20).
+    	Usage:		Defines the Marker ID to be added (1 - 20).
 
 ### 💡 Examples:
 {: .no_toc }
@@ -47,7 +47,7 @@ Add a marker at the position of the first selected unit.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`addmarkercamera` | `markerc`) `<MarkerID>`
+(`addmarkercamera` | `markerc`) `<MarkerId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -57,10 +57,10 @@ Add a marker at the center position of the camera.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <MarkerID>
+    <MarkerId>
     	Required:	true
     	Type:		integer
-    	Usage:		Defines the Marker ID to be added (up to 20).
+    	Usage:		Defines the Marker ID to be added (1 - 20).
 
 ### 💡 Examples:
 {: .no_toc }
@@ -165,7 +165,7 @@ Clear all created markers.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`colormarker` | `colmarker`) `<MarkerID>` `<Red>` `<Green>` `<Blue>`
+(`colormarker` | `colmarker`) `<MarkerId>` `<Red>` `<Green>` `<Blue>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -174,10 +174,10 @@ Change the color of a specific marker using an RGB value. The new color also app
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <MarkerID>
+    <MarkerId>
     	Required:	true
     	Type:		integer
-    	Usage:		Defines the Marker ID to be added (up to 20).
+    	Usage:		Defines the Marker ID to change the color of (1 - 20).
     <Red>
     	Required:	true
     	Type:		integer
@@ -243,7 +243,7 @@ End the game instantly and kick all players from the game.
 {: .no_toc }
 Show a custom floating combat text with different built-in templates.
 
-The table shows the available combinations of `state` and `type`. Columns are `state` (e.g `Shield`) and Rows are `type` (e.g `NormalAmountGiven`):
+The table shows the available combinations of `state` and `type`. Columns are `state` (e.g. `Shield`) and rows are `type` (e.g. `NormalAmountGiven`):
 
 | `type` \ `state` | `Ability` | `Basic` | `Heal` | `Mana` | `Shield` | `XP` | `Quest` | `Reduced` |
 |-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -263,7 +263,7 @@ The table shows the available combinations of `state` and `type`. Columns are `s
 | `HealPrevented` | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | `QuestProgress` | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 
->Note: The capitalization of `type` must be followed exactly.
+>Note: The capitalization of `state` and `type` must be followed exactly.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -308,7 +308,7 @@ The table shows the available combinations of `state` and `type`. Columns are `s
 ### 📝 Description: 
 {: .no_toc }
 Force-run a trigger created by `TriggerCreate()`, ignoring conditions and waiting until it finishes.
-This can be used to run a trigger that bypasses the `testConds` check, such as `GameCheatsEnabled(c_gameCheatCategoryDevelopment)`.
+This can be used to run a trigger while bypassing its `testConds` check, such as `GameCheatsEnabled(c_gameCheatCategoryDevelopment)`.
 
 You can get the trigger name from the `TriggerCreate()` function in various galaxy files.
 
@@ -371,7 +371,7 @@ The trigger name will be `libMLBD_gt_MMBOEDebugStartImmediately_Func`. By using 
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`getmarker` | `gmarker`) `<MarkerID>`
+(`getmarker` | `gmarker`) `<MarkerId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -379,10 +379,10 @@ Get a Marker's position in (X, Y, Z).
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <MarkerID>
+    <MarkerId>
     	Required:	true
     	Type:		integer
-    	Usage:		Defines the Marker ID to be added (up to 20).
+    	Usage:		Defines the Marker ID to get (1 - 20).
 
 ### 💡 Examples:
 {: .no_toc }
@@ -407,16 +407,16 @@ Get a Marker's position in (X, Y, Z).
 {: .no_toc }
 End the game and instantly load a `.stormmap` file.
 The `MapPath` is relative to:
- - `*.stormmods/base.stormmap/` for CASC / MPQ storage
+ - `*.stormmod/base.stormmap/` for CASC / MPQ storage
  - `HEROES_INSTALL_LOCATION/maps/` for file system
 
 There are currently 4 built-in `.stormmap` files from CASC in Heroes, whose `MapPath` values are:
- - heroes/singleplayermaps/(10)trymemode.stormmap
+ - `heroes/singleplayermaps/(10)trymemode.stormmap`
  - `heroes/singleplayermaps/startingexperience/tutorial01.stormmap`
  - `heroes/singleplayermaps/startingexperience/tutorialmapmechanics.stormmap`
  - `heroes/singleplayermaps/startingexperience/tutorialveteran.stormmap`
 
-You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, in which case the `MapPath` will be `cool.stormmap`
+You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g. `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, in which case the `MapPath` will be `cool.stormmap`.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -477,7 +477,7 @@ Get or set the minion wave spawn interval. Usually 30s, or 15s in ARAM.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`playcutscene` | `pcs`) `<mode>`
+(`playcutscene` | `pcs`) `<CutscenePath>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -487,7 +487,7 @@ The file path is relative to `*.stormmod/base.stormdata`. (e.g. if the Cutscene 
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <mode>
+    <CutscenePath>
     	Required:	true
     	Type:		string
     	Usage:		Defines the path of the *.StormCutscene file.
@@ -514,7 +514,7 @@ The file path is relative to `*.stormmod/base.stormdata`. (e.g. if the Cutscene 
 ### 📝 Description: 
 {: .no_toc }
 Remove the camera bounding box, which is defined in the map editor. This allows the camera to move freely without being limited to a specific area.
->Note: This command cannot be reverted. You will need to restart the current map to get the bounding box back. (e.g the [`restartgame`](../LibUtilities#-command-restartgame) command)
+>Note: This command cannot be reverted. You will need to restart the current map to get the bounding box back. (e.g. the [`restartgame`](LibUtilities.md#-command-restartgame) command).
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -537,7 +537,7 @@ Remove the camera bounding box, which is defined in the map editor. This allows 
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`removemarker` | `rmmarker`) `<MarkerID>`
+(`removemarker` | `rmmarker`) `<MarkerId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -545,10 +545,10 @@ Removes a specific marker.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <MarkerID>
+    <MarkerId>
     	Required:	true
     	Type:		integer
-    	Usage:		Defines the Marker ID to be added (up to 20).
+    	Usage:		Defines the Marker ID to be removed (1 - 20).
 
 ### 💡 Examples:
 {: .no_toc }
@@ -815,7 +815,7 @@ This is useful for bypassing the limit of Try Mode's Toggle Cooldown, which has 
 
 ### 📝 Description: 
 {: .no_toc }
-Toggle a crosshair at the center of the camera. This allows for more precise placement of [summon units](LibUnits.md#-command-summon) and [adding effects](LibUnits.md#-command-addeffectcamera).
+Toggle a crosshair at the center of the camera. This allows for more precise placement when [summoning units](LibUnits.md#-command-summon) and [adding effects](LibUnits.md#-command-addeffectcamera).
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -824,9 +824,9 @@ Toggle a crosshair at the center of the camera. This allows for more precise pla
 ### 💡 Examples:
 {: .no_toc }
     > tch
-    	(Toggle showing crosshair)
+    	(Toggle showing the crosshair)
     > togglecrosshair
-    	(Toggle showing crosshair)
+    	(Toggle showing the crosshair)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -904,7 +904,7 @@ This command creates a circle centered on your camera. Selected units will begin
 This is useful for practicing various things, such as skillshots.
 Run this command again to turn off this functionality.
 
->Tip: To get the most out of this tool, use [`alliancecontrolteamselection`](LibUtilities.md#-command-alliancecontrolteamselection) to select desired units, then use [summon units](LibUnits.md#-command-summon) to let them move randomly.
+>Tip: To get the most out of this tool, use [summon units](LibUnits.md#-command-summon) to spawn units, then [`alliancecontrolteamselection`](LibUtilities.md#-command-alliancecontrolteamselection) to select them, then run this command to let them move randomly.
 
 >Tip: Also use the [`addbehavior`](LibUnits.md#-command-addbehavior) command to add the `Mounted` (`adb Mounted`) behavior for faster movement (mount speed), and `adb DisableWeaponsBehavior` to disable auto attacks.
 
@@ -990,7 +990,7 @@ Toggle the UI. This hides or shows all UI elements, including the HP bar, talent
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`wingame` | `wg`) `<TeamID>`
+(`wingame` | `wg`) `<TeamId>`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -999,7 +999,7 @@ Generally, the left team is **Team 1** and the right team is **Team 2**.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    <TeamID>
+    <TeamId>
     	Required:	true
     	Type:		integer
     	Usage:		Defines the team ID to win the game.

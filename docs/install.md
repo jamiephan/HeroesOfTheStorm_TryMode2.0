@@ -1,7 +1,7 @@
 ---
 title: 📥 Installation and Running
 nav_order: 1
-last_modified_date: 2026-05-09 20:00:00
+last_modified_date: 2026-12-19 16:50:00
 ---
 
 # 📥 Installation and Running
@@ -23,7 +23,7 @@ It also includes additional features such as:
  - Install maps to Try Mode, and the three in-game tutorials
  - [Storm Map Generator](https://stormmap.jamiephan.net/) Integration
    - For more info, please [refer to its repo](https://github.com/jamiephan/HeroesOfTheStorm_StormMapGenerator).
-- Directly run the maps without installation
+ - Directly run the maps without installation
 
 You can download it at: [https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0Installer/releases/latest](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0Installer/releases/latest)
 
@@ -44,8 +44,8 @@ You should get the similar folder structure as below:
     ├── HeroesData/
     ├── maps/
     │   └──heroes/
-    |      └──singleplayermaps/
-    |         └──(10)trymemode.stormmap   <- the renamed stormmap file
+    │      └──singleplayermaps/
+    │         └──(10)trymemode.stormmap   <- the renamed stormmap file
     ├── Support/
     ├── Support64/
     ├── Versions/
@@ -55,20 +55,20 @@ You should get the similar folder structure as below:
     └── Launcher.db
 ```
 
-Then, you can launch try mode in the game and the modified map should be launched. If you want to restore the original try mode, simply delete the file.
+Then, you can launch Try Mode in the game and the modified map should be launched. If you want to restore the original Try Mode, simply delete the file.
 
-If you want to replace the in game tutorial (Setting -> Tutorial) instead, you can place it in the following location:
+If you want to replace the in-game tutorial (Settings -> Tutorial) instead, you can place it in the following location:
 
 ```text
   Heroes of the Storm/
     ├── HeroesData/
     ├── maps/
     │   └──heroes/
-    |      └──singleplayermaps/
-    |         └──startingexperience/
-    |            └──tutorial01.stormmap            <- Tutorial
-    |            └──tutorialmapmechanics.stormmap  <- Battleground Training
-    |            └──tutorialveteran.stormmap       <- Veteran Tutorial
+    │      └──singleplayermaps/
+    │         └──startingexperience/
+    │            ├──tutorial01.stormmap            <- Tutorial
+    │            ├──tutorialmapmechanics.stormmap  <- Battleground Training
+    │            └──tutorialveteran.stormmap       <- Veteran Tutorial
     ├── Support/
     ├── Support64/
     ├── Versions/
@@ -90,12 +90,12 @@ You may use the symlink util in this repo. Please refer to the [symlink tool for
 
 
 {: .warning }
-> This installation method is not recommended. But kept here for documentation purpose.
+> This installation method is not recommended. But kept here for documentation purposes.
 
 
-> Note: Using the two command lines (obviously change the executable as well) method below might work in Linux or MacOS, but I haven't tested it out.
+> Note: Using the two command lines (obviously change the executable as well) method below might work on Linux or macOS, but I haven't tested it out.
 
-**Important**: Using the methods in this section will cause stuff such as heroes talent will not be loaded.
+**Important**: Using the methods in this section will prevent things such as hero talents from loading.
 
 > TODO: Determine why talents are not loaded.
 
@@ -103,7 +103,7 @@ You may use the symlink util in this repo. Please refer to the [symlink tool for
 
 This allows you to double click on the `*.stormmap` file and run the map directly.
 
-Each commit to GitHub automatically generates a patched version of all maps in the game. Including main maps (e.g Cursed Hollow, Sky temple, etc) and Brawl Maps (e.g Lost Cavern, Lunar Rocket Racing and PVE Escape from Braxis).
+Each commit to GitHub automatically generates a patched version of all maps in the game. Including main maps (e.g. Cursed Hollow, Sky Temple, etc.) and Brawl Maps (e.g. Lost Cavern, Lunar Rocket Racing and PVE Escape from Braxis).
 
 These maps will automatically include additional functionalities provided in this repo (such as using the debug menu with the `\` key, chat command, XML files, extra UIs).
 
@@ -138,23 +138,23 @@ These maps will automatically include additional functionalities provided in thi
 
 In the [Release](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/releases) page, download your desired map. Afterwards, you can run the map with the command:
 
->Note: The commands below assumes you downloaded `trymode20.stormmap`. Change the path/name according to your downloaded map.
+>Note: The commands below assume you downloaded `trymode20.stormmap`. Change the path/name according to your downloaded map.
 
 `"path/to/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" "path/to/downloaded/trymode20.stormmap"`
 
-(e.g `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" "C:/Users/your_name/Downloads/trymode20.stormmap"`)
+(e.g. `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" "C:/Users/your_name/Downloads/trymode20.stormmap"`)
 
 >Note: `path/to/downloaded/trymode20.stormmap` **must** be an absolute path, or the map will not be loaded.
 
 ### Windows Command Line (Relatively)
 
->Note: Unlike most other shell commands, relative path for Heroes does not work current working folder, but relative to `Heroes_Of_The_Storm_Install_Location/maps`.
+>Note: Unlike most other shell commands, relative paths for Heroes are not relative to the current working folder, but to `Heroes_Of_The_Storm_Install_Location/maps`.
 
 The game will load the map relative to the `Heroes_Of_The_Storm_Install_Location/maps`. If you want to *not* reference the `.stormmap` file with an absolute path (or save the map for later use), you can do the following:
 
 In the [Release](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/releases) page, download your desired map.
 
->Note: The commands below assumes you downloaded `trymode20.stormmap`. Change the path/name according to your downloaded map.
+>Note: The commands below assume you downloaded `trymode20.stormmap`. Change the path/name according to your downloaded map.
 
 Create a `maps` folder in `Heroes_Of_The_Storm_Install_Location/` and copy the downloaded `trymode20.stormmap` into it:
 
@@ -172,18 +172,18 @@ Create a `maps` folder in `Heroes_Of_The_Storm_Install_Location/` and copy the d
     └── Launcher.db
 ```
 
-Now that you can simply run:
+Now you can simply run:
 
 `"path/to/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap`
 
-(e.g `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap`)
+(e.g. `"C:/Program Files/Heroes of the Storm/Support64/HeroesSwitcher_x64.exe" trymode20.stormmap`)
 
-For even better, you can add `path/to/Heroes of the Storm/Support64/` into your `%PATH%` environment variable, so that your command can be reduced to `HeroesSwitcher_x64.exe trymode20.stormmap`.
+Even better, you can add `path/to/Heroes of the Storm/Support64/` into your `%PATH%` environment variable, so that your command can be reduced to `HeroesSwitcher_x64.exe trymode20.stormmap`.
 
 ---
 
 ## Post-Installation check
-After you installed, Launch the try mode in game.
+After installing, launch Try Mode in-game.
 
 It should have a Try Mode 2.0 background:
 
@@ -191,11 +191,11 @@ It should have a Try Mode 2.0 background:
 
 >Special Thanks to [Elitesparkle](https://www.reddit.com/u/Elitesparkle/) for the loading image! 
 
-When the game loaded, you should see the message on the left of the screen:
+Once the game has loaded, you should see the message on the left of the screen:
 
 ![Starting Message](https://i.imgur.com/A5vkLFv.png)
 
-Start by typing "hi" in the chat message (in-game allies or all chat, **not private or public channel chat**) and you should see your name responded:
+Start by typing "hi" in the chat message (in-game allies or all chat, **not private or public channel chat**) and the game should respond with your name:
 
 ![Chat Message](https://i.imgur.com/CJPhy9r.png)
 

@@ -1,7 +1,7 @@
 ---
 title: ⚙️ Modding
 nav_order: 3
-last_modified_date: 2026-05-09 20:00:00
+last_modified_date: 2026-12-19 16:50:00
 ---
 
 # ⚙️ Modding
@@ -25,18 +25,18 @@ If you would like to include a `*.stormmod` file into this map, you can copy the
     ├── Support64
     ├── Versions
     ├── .build.info
-    └── .Heroes of the Storm.exe
+    └── Heroes of the Storm.exe
 ```
 
 Then, in [`Includes.xml`](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/blob/master/(10)trymemode.stormmap/base.stormdata/Includes.xml), add an entry: 
 
 ```xml
-<Path value="Mods/yourmod.StormMod" />
+<Path value="Mods/yourmod.stormmod" />
 ```
 
 Afterwards, reload the Try Mode map (completely exit and re-enter the map) and you should see the mod loaded.
 
-> You can also obtain a list of official Heroes of the Storm stormmod files from my `*.s2ma` game data extraction repo: [https://github.com/jamiephan/HeroesOfTheStorm_S2MA](https://github.com/jamiephan/HeroesOfTheStorm_S2MA))
+> You can also obtain a list of official Heroes of the Storm stormmod files from my `*.s2ma` game data extraction repo: [https://github.com/jamiephan/HeroesOfTheStorm_S2MA](https://github.com/jamiephan/HeroesOfTheStorm_S2MA)
 
 **Examples:**
 
@@ -54,7 +54,7 @@ Using the [In Game Hero Selection](https://github.com/jamiephan/HeroesOfTheStorm
 
 ### Editor Setup (Optional)
 
-It is recommended using [Visual Studio Code](https://code.visualstudio.com/) with the extension [XML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml) installed.
+It is recommended to use [Visual Studio Code](https://code.visualstudio.com/) with the extension [XML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml) installed.
 
 This extension can load a `.xsd` file for autocompletion.
 
@@ -81,13 +81,13 @@ This enables you to auto complete the XML tags and attributes:
 ![Autocomplete demo](https://i.imgur.com/UPqgdPe.gif)
 
 
-> Note the `.xsd` file loaded is from the repo [jamiephan/HeroesOfTheStorm_Gamedata](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata), which host all the game data and generate a XSD file automatically
+> Note the `.xsd` file loaded is from the repo [jamiephan/HeroesOfTheStorm_Gamedata](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata), which hosts all the game data and generates an XSD file automatically
 
 
 
 ### Modifying the XML files
 
-Generally speaking, you can override the game's XML files. The game will prioritize your version instead. You must follow the same XML hierarchy as the game uses. For example, to make Maiev's Fan of Knives (Q) to have no cooldown and do insane damage, your XML should look something like this:
+Generally speaking, you can override the game's XML files. The game will prioritize your version instead. You must follow the same XML hierarchy as the game uses. For example, to make Maiev's Fan of Knives (Q) have no cooldown and do insane damage, your XML should look something like this:
 
 ```xml
 <?xml version="1.0" encoding="us-ascii"?>
@@ -103,7 +103,7 @@ Generally speaking, you can override the game's XML files. The game will priorit
 </Catalog>
 ```
 
-Now save this XML into a file, e.g `MaievQModify.xml` and place it in the `(10)trymemode.stormmap/base.stormdata` directory. Afterwards, update the [`GameData.xml`](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/blob/master/(10)trymemode.stormmap/base.stormdata/GameData.xml) file:
+Now save this XML into a file, e.g. `MaievQModify.xml` and place it in the `(10)trymemode.stormmap/base.stormdata` directory. Afterwards, update the [`GameData.xml`](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0/blob/master/(10)trymemode.stormmap/base.stormdata/GameData.xml) file:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -123,7 +123,7 @@ The `path` is relative to `base.stormdata`. If you place it in `(10)trymemode.st
 
 To automate this process, use the [Build XML tool](tools.md#tool---automatically-generate-gamedataxml).
 
-Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, you should see Maiev's Q Damage is skyrocketed with no cooldown:
+Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, you should see that Maiev's Q damage has skyrocketed with no cooldown:
 
 ![Maiev Q Damage](https://i.imgur.com/yHJjpeo.png)
 
@@ -131,9 +131,9 @@ Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`]
 
 ## Edit the Galaxy Script files
 
-Modifications of Galaxy files in (`./(10)trymemode.stormmap/base.stormdata/Modules/`), same as where the custom command library located at.
+Galaxy files are located in `./(10)trymemode.stormmap/base.stormdata/Modules/`, the same place where the custom command libraries are located.
 
-The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.stormdata/Modules/` and can be opened in SC2 Editor. However, due to compatibility issues between SC2 Editor and Heroes (some functions and variables do not exist in both environments, or have incompatible signatures)
+The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.stormdata/Modules/` and can be opened in SC2 Editor. However, due to compatibility issues between SC2 Editor and Heroes (some functions and variables do not exist in both environments, or have incompatible signatures), some extra steps are required, as described below.
 
 {: .warning }
 > Do not apply the following instructions for `LibModuleLoader.galaxy` or `Module Loader` in SC2 Editor, this will break the entire modding setup.
@@ -142,7 +142,7 @@ The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.st
 
 ####  Modifying Current Library Files:
 
-1. Change The Viewing mode to Triggers, or Pressing F6:
+1. Change the viewing mode to Triggers, or press F6:
   ![mod-step-1](https://i.imgur.com/tjWy1BG.png)
 
 2. Make your changes here
@@ -162,18 +162,18 @@ The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.st
 3. Make your changes in the first box and uncheck "Auto Load": 
   ![add-step-3](https://i.imgur.com/s30zhnO.png){: width="480px"}
 
-4. To save, follow the same export steps as above, save as a new file and put it next to other galaxy files.
+4. To save, follow the same export steps as in the [save section](#save-the-galaxy-file) below, save as a new file and put it next to other galaxy files.
 
 5. Now we need to find the Lib init function by opening up the script file (Ctrl+F11 or Data->View Script): 
   ![add-step-5](https://i.imgur.com/rDjPTAz.png)
 
-6. Find the section `// Library Initialization` at the bottom and copy this section (`libXXXXX_InitLib()`) and remember it. Then you can close this dialog: 
+6. Find the section `// Library Initialization` at the bottom and copy this section (`libXXXX_InitLib()`) and remember it. Then you can close this dialog: 
   ![add-step-6](https://i.imgur.com/AgC1DVC.png)
 
 7. Now we need to modify the `LibModuleLoader.galaxy` file with a text editor (NOT the SC2 Editor): 
   ![add-step-7](https://i.imgur.com/P7iDABh.png)
 
-    1. Append the new import without the `.galaxy` extension. For example, if your file name is `LibNice.galaxy`, append the line: `include "Modules/LibNice` 
+    1. Append the new import without the `.galaxy` extension. For example, if your file name is `LibNice.galaxy`, append the line: `include "Modules/LibNice"` 
       ![add-step-7-1](https://i.imgur.com/cN85UN8.png){: width="480px"}
 
     2. Copy the code (function name) into the `LibModuleLoader.galaxy` in this section: 
@@ -184,10 +184,10 @@ The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.st
 
 ### Dealing with Heroes of the Storm Specific Functions:
 
-Since Heroes is a modified SC2 Engine, it introduced new native functions that cannot be found on SC2 Editor such as `SetTalentEnabled()` which is a function to enable or disable a talent (Note: Don't be confused with `SetTalentsEnabled()` in SC2 Editor.)
+Since Heroes is a modified SC2 Engine, it introduced new native functions that cannot be found on SC2 Editor such as `SetTalentEnabled()` which is a function to enable or disable a talent (Note: Not to be confused with `SetTalentsEnabled()` in SC2 Editor.)
 
 {: .important }
-> The vice versa is the same, some functions are removed from Heroes or the function signature is changed, such as `UnitItem()`, this will cause error in Heroes and the map cannot be loaded, even though it is valid in SC2 editor. You may need to experiment a bit on it. A tip is to check the existing Heroes galaxy game file and check how the native function is called. You can get it from [my game data repo](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata).
+> The reverse is also true: some functions are removed from Heroes or the function signature is changed, such as `UnitItem()`, this will cause an error in Heroes and the map cannot be loaded, even though it is valid in SC2 Editor. You may need to experiment a bit on it. A tip is to check the existing Heroes galaxy game file and check how the native function is called. You can get it from [my game data repo](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata).
 
 To add the Heroes Specific script:
 
@@ -197,7 +197,7 @@ To add the Heroes Specific script:
 2. Select Custom Script: 
   ![deal-step-2](https://i.imgur.com/CYPtAdg.png)
 
-3. Type in the Heroes Code you want, Please also do check the parameter type and adding a semi-colon at the end (Note: It can also include the variables from Sc2Editor, such as `lv_*` for local variable and `gv_*` for global variable): 
+3. Type in the Heroes Code you want, Please also check the parameter types and add a semicolon at the end (Note: It can also include the variables from SC2 Editor, such as `lv_*` for local variable and `gv_*` for global variable): 
   ![deal-step-3](https://i.imgur.com/ZXAT6DT.png)
 
 4. Add `//_heroes_replace_//` before the custom script: 
@@ -207,11 +207,11 @@ To add the Heroes Specific script:
 
 ### Save the galaxy file
 
-#### Using the [`patch:library`](tools.md#tool---patching-libraries) tool (Recommended)
+#### Using the [`patch:libraries`](tools.md#tool---patching-libraries) tool (Recommended)
 
 > Please see [tools.md](tools.md#tool---patching-libraries) for more details.
 
-1. When saving the galaxy file, use the "Export" functionality by going view script or Ctrl + F11: 
+1. When saving the galaxy file, use the "Export" functionality via View Script or Ctrl + F11: 
   ![save-step-1](https://i.imgur.com/w7gk6Ym.png) 
   ![save-step-1-1](https://i.imgur.com/J5klmRW.png)
 
@@ -227,11 +227,11 @@ To add the Heroes Specific script:
 
 This section demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor when exporting, allowing for custom heroes functionalities.
 
-1. When Save, Use the Export Functionality by going view script or Ctrl + F11: 
+1. When saving, use the Export functionality via View Script or Ctrl + F11: 
   ![manual-step-1](https://i.imgur.com/w7gk6Ym.png) 
   ![manual-step-1-1](https://i.imgur.com/J5klmRW.png)
 
-2. After see this screen, Do a Find -> Replace or Ctrl + H: 
+2. On this screen, do a Find -> Replace or Ctrl + H: 
   ![manual-step-2](https://i.imgur.com/ZzyUrT6.png)
 
 3. Type in `//_heroes_replace_//` for text and empty text box for `Replace With` and spam the `Replace` Button (Not `Replace All`) until it can no longer replace anymore: 
@@ -241,11 +241,11 @@ This section demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor
   ![manual-step-4](https://i.imgur.com/UY4nOq0.png)
 
 5. Select the corresponding galaxy file to replace and save (Note: Make sure you select the correct file — choosing the wrong one will prevent the game from launching): 
-  ![manual-step-4](https://i.imgur.com/ztgHF1n.png)
+  ![manual-step-5](https://i.imgur.com/ztgHF1n.png)
 
 ### Error and Debugging
 
-If you encounter stuff like this, most likely you have error on your galaxy files:
+If you encounter stuff like this, most likely you have an error in your galaxy files:
 
 ![Map script error](https://i.imgur.com/cjXbq07.jpg)
 
@@ -259,7 +259,7 @@ It is currently not possible to open the Heroes-specific debug menu as in SC2. T
 
 Generally, you can replace any in game assets with your own. The game will prioritize loading your own asset over the internal ones if they have the same file name.
 
-For example, the try mode 2.0 custom loading screen image is placed under `(10)trymemode.stormmap/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`, which is to replace the default in-game file: `heroes.stormmod/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`. Note that the path under `base.stormassets` must be the same.
+For example, the Try Mode 2.0 custom loading screen image is placed under `(10)trymemode.stormmap/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`, which is to replace the default in-game file: `heroes.stormmod/base.stormassets/Assets/Textures/storm_ui_loading_startup.dds`. Note that the path under `base.stormassets` must be the same.
 
 You can use this to replace other assets such as `*.dds` (texture), `*.m3` (models) and `*.ogg` (sound/music files).
 

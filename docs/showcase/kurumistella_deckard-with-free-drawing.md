@@ -1,7 +1,7 @@
 ---
 title: 🎞 Deckard With Free Drawing - Scroll of Freedom
 nav_order: 0
-last_modified_date: Sat, 09 May 2026 17:26:41 GMT
+last_modified_date: Sat, 19 Dec 2026 08:47:55 GMT
 parent: 🖼 Community Showcases
 ---
 
@@ -11,7 +11,7 @@ parent: 🖼 Community Showcases
 
 **Author:** [KurumiStella](https://www.reddit.com/r/heroesofthestorm/comments/pc1m9h/deckards_scroll_of_sealing_but_you_can_draw/)
 
-Regular Deckard, but with an extra ability to freely draw any area and apply the Scroll of Sealing Effect to it. I call it the Scroll of Freedom!
+Regular Deckard, but with an extra ability to freely draw any area and apply the Scroll of Sealing effect to it. I call it the Scroll of Freedom!
 
 <video src="https://i.imgur.com/tZ2uBxo.mp4" controls></video>
 

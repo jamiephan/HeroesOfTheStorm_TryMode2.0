@@ -14,9 +14,9 @@
       "_metadata": {
         "title": "Module Loader",
         "name": "LibModuleLoader.galaxy",
-        "id": "LibMODL",
+        "id": "libMODL",
         "description": "A unified module loader library for selecting which modules to load.",
-        "overrideContent": "This module is for loading other modules. **DO NOT** modify this file in SC2Editor.",
+        "overrideContent": "This module is for loading other modules. **DO NOT** modify this file in SC2 Editor.",
         "file": "./docs/usage/LibModuleLoader.md"
       }
     },
@@ -24,7 +24,7 @@
       "_metadata": {
         "title": "Utilities",
         "name": "LibUtilities.galaxy",
-        "id": "LibUTIL",
+        "id": "libUTIL",
         "description": "A library providing utility tools such as \"Toggle Fog Of War\", \"Toggle UI\", etc.",
         "overrideContent": null,
         "file": "./docs/usage/LibUtilities.md"
@@ -62,7 +62,7 @@
             "This is useful for practicing various things, such as skillshots.",
             "Run this command again to turn off this functionality.",
             "",
-            ">Tip: To get the most out of this tool, use [`alliancecontrolteamselection`](LibUtilities.md#-command-alliancecontrolteamselection) to select desired units, then use [summon units](LibUnits.md#-command-summon) to let them move randomly.",
+            ">Tip: To get the most out of this tool, use [summon units](LibUnits.md#-command-summon) to spawn units, then [`alliancecontrolteamselection`](LibUtilities.md#-command-alliancecontrolteamselection) to select them, then run this command to let them move randomly.",
             "",
             ">Tip: Also use the [`addbehavior`](LibUnits.md#-command-addbehavior) command to add the `Mounted` (`adb Mounted`) behavior for faster movement (mount speed), and `adb DisableWeaponsBehavior` to disable auto attacks.",
             "",
@@ -98,9 +98,9 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "MarkerID",
+              "name": "MarkerId",
               "required": true,
-              "description": "Defines the Marker ID to be added (up to 20).",
+              "description": "Defines the Marker ID to be added (1 - 20).",
               "type": "integer"
             }
           ],
@@ -126,9 +126,9 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "MarkerID",
+              "name": "MarkerId",
               "required": true,
-              "description": "Defines the Marker ID to be added (up to 20).",
+              "description": "Defines the Marker ID to be added (1 - 20).",
               "type": "integer"
             }
           ],
@@ -150,9 +150,9 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "MarkerID",
+              "name": "MarkerId",
               "required": true,
-              "description": "Defines the Marker ID to be added (up to 20).",
+              "description": "Defines the Marker ID to get (1 - 20).",
               "type": "integer"
             }
           ],
@@ -177,9 +177,9 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "MarkerID",
+              "name": "MarkerId",
               "required": true,
-              "description": "Defines the Marker ID to be added (up to 20).",
+              "description": "Defines the Marker ID to change the color of (1 - 20).",
               "type": "integer"
             },
             {
@@ -223,9 +223,9 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "MarkerID",
+              "name": "MarkerId",
               "required": true,
-              "description": "Defines the Marker ID to be added (up to 20).",
+              "description": "Defines the Marker ID to be removed (1 - 20).",
               "type": "integer"
             }
           ],
@@ -260,17 +260,17 @@
         {
           "shortCommand": "tch",
           "command": "togglecrosshair",
-          "description": "Toggle a crosshair at the center of the camera. This allows for more precise placement of [summon units](LibUnits.md#-command-summon) and [adding effects](LibUnits.md#-command-addeffectcamera).",
+          "description": "Toggle a crosshair at the center of the camera. This allows for more precise placement when [summoning units](LibUnits.md#-command-summon) and [adding effects](LibUnits.md#-command-addeffectcamera).",
           "uiAvailable": false,
           "parameters": [],
           "examples": [
             {
               "command": "{shortCommand}",
-              "description": "Toggle showing crosshair"
+              "description": "Toggle showing the crosshair"
             },
             {
               "command": "{command}",
-              "description": "Toggle showing crosshair"
+              "description": "Toggle showing the crosshair"
             }
           ]
         },
@@ -417,7 +417,7 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "TeamID",
+              "name": "TeamId",
               "required": true,
               "description": "Defines the team ID to win the game.",
               "type": "integer"
@@ -440,7 +440,7 @@
           "command": "removecamerabound",
           "description": [
             "Remove the camera bounding box, which is defined in the map editor. This allows the camera to move freely without being limited to a specific area.",
-            ">Note: This command cannot be reverted. You will need to restart the current map to get the bounding box back. (e.g the [`restartgame`](../LibUtilities#-command-restartgame) command)"
+            ">Note: This command cannot be reverted. You will need to restart the current map to get the bounding box back. (e.g. the [`restartgame`](LibUtilities.md#-command-restartgame) command)."
           ],
           "uiAvailable": false,
           "parameters": [],
@@ -505,7 +505,7 @@
           "command": "forceruntrigger",
           "description": [
             "Force-run a trigger created by `TriggerCreate()`, ignoring conditions and waiting until it finishes.",
-            "This can be used to run a trigger that bypasses the `testConds` check, such as `GameCheatsEnabled(c_gameCheatCategoryDevelopment)`.",
+            "This can be used to run a trigger while bypassing its `testConds` check, such as `GameCheatsEnabled(c_gameCheatCategoryDevelopment)`.",
             "",
             "You can get the trigger name from the `TriggerCreate()` function in various galaxy files.",
             "",
@@ -625,16 +625,16 @@
           "description": [
             "End the game and instantly load a `.stormmap` file.",
             "The `MapPath` is relative to:",
-            " - `*.stormmods/base.stormmap/` for CASC / MPQ storage",
+            " - `*.stormmod/base.stormmap/` for CASC / MPQ storage",
             " - `HEROES_INSTALL_LOCATION/maps/` for file system",
             "",
             "There are currently 4 built-in `.stormmap` files from CASC in Heroes, whose `MapPath` values are:",
-            " - heroes/singleplayermaps/(10)trymemode.stormmap",
+            " - `heroes/singleplayermaps/(10)trymemode.stormmap`",
             " - `heroes/singleplayermaps/startingexperience/tutorial01.stormmap`",
             " - `heroes/singleplayermaps/startingexperience/tutorialmapmechanics.stormmap`",
             " - `heroes/singleplayermaps/startingexperience/tutorialveteran.stormmap`",
             "",
-            "You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, in which case the `MapPath` will be `cool.stormmap`"
+            "You can also put a `.stormmap` file into `HEROES_INSTALL_LOCATION/maps/`, e.g. `HEROES_INSTALL_LOCATION/maps/cool.stormmap`, in which case the `MapPath` will be `cool.stormmap`."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -662,7 +662,7 @@
           "description": [
             "Show a custom floating combat text with different built-in templates.",
             "",
-            "The table shows the available combinations of `state` and `type`. Columns are `state` (e.g `Shield`) and Rows are `type` (e.g `NormalAmountGiven`):",
+            "The table shows the available combinations of `state` and `type`. Columns are `state` (e.g. `Shield`) and rows are `type` (e.g. `NormalAmountGiven`):",
             "",
             "| `type` \\ `state` | `Ability` | `Basic` | `Heal` | `Mana` | `Shield` | `XP` | `Quest` | `Reduced` |",
             "|-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|",
@@ -682,7 +682,7 @@
             "| `HealPrevented` | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |",
             "| `QuestProgress` | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |",
             "",
-            ">Note: The capitalization of `type` must be followed exactly."
+            ">Note: The capitalization of `state` and `type` must be followed exactly."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -771,7 +771,7 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "mode",
+              "name": "CutscenePath",
               "required": true,
               "description": "Defines the path of the *.StormCutscene file.",
               "type": "string"
@@ -866,7 +866,7 @@
       "_metadata": {
         "title": "Units",
         "name": "LibUnits.galaxy",
-        "id": "LibUNIT",
+        "id": "libUNIT",
         "description": "A library with commands related to selected units, such as kill, spawn, etc.",
         "overrideContent": null,
         "file": "./docs/usage/LibUnits.md"
@@ -883,7 +883,7 @@
               "required": false,
               "description": "Defines which player to get all the units from.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -912,7 +912,7 @@
               "required": false,
               "description": "Defines which player to get all the units from.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -989,7 +989,7 @@
               "required": false,
               "description": "Defines which player will own the spawned unit(s).",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             },
             {
               "name": "Scale",
@@ -1002,7 +1002,7 @@
           "examples": [
             {
               "command": "{command} TownTownHallL2",
-              "description": "Summon a tower structure for the player who used the command"
+              "description": "Summon a Fort structure for the player who used the command"
             },
             {
               "command": "{command} HeroRaynor 3",
@@ -1010,15 +1010,15 @@
             },
             {
               "command": "{command} HeroMalGanis 2 4",
-              "description": "Summon 2 Mal'Ganis Hero units for player 4"
+              "description": "Summon 2 Mal'Ganis Hero units for Player 4"
             },
             {
               "command": "{shortCommand} JungleGraveGolemDefender 2 1 0.5",
-              "description": "Summon 2 boss golems for player 1 with the unit scale to 0.5 (half the size)"
+              "description": "Summon 2 boss golems for Player 1 with the unit scale set to 0.5 (half the size)"
             },
             {
               "command": "{shortCommand} CatapultMinion 10 5 2",
-              "description": "Summon 10 Catapult Minions for player 5 with the unit scale to 2 (double the size)"
+              "description": "Summon 10 Catapult Minions for Player 5 with the unit scale set to 2 (double the size)"
             }
           ]
         },
@@ -1030,7 +1030,7 @@
             "",
             ">Note: Due to memory limitations, only the **last 500 summoned units** can be removed with this command. Older units will not be affected. To remove ALL summoned units, either respec your hero or restart the game.",
             "",
-            ">Self note: Each `MaxPlayer[16][100]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used."
+            ">Self note: Each `MaxPlayer[16][500]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -1039,7 +1039,7 @@
               "required": false,
               "description": "Defines which player's summoned unit(s) to clear.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1091,7 +1091,7 @@
             "",
             "| Type (int) | Type (string) | Galaxy file constant |",
             "|-|-|-|",
-            "| 0 | life | c_unitLife |",
+            "| 0 | life | c_unitPropLife |",
             "| 1 | lifepercent | c_unitPropLifePercent |",
             "| 2 | lifemax | c_unitPropLifeMax |",
             "| 3 | liferegen | c_unitPropLifeRegen |",
@@ -1208,7 +1208,7 @@
           "examples": [
             {
               "command": "{command} MedivhArcaneBrillianceItem",
-              "description": "Add Medivh's Arcane Brilliance Ability to selected units"
+              "description": "Add Medivh's Arcane Brilliance talent to selected units"
             },
             {
               "command": "{shortCommand} PermaInvulnerable",
@@ -1235,7 +1235,7 @@
           "examples": [
             {
               "command": "{command} MedivhArcaneBrillianceItem",
-              "description": "Remove Medivh's Arcane Brilliance Ability from selected units"
+              "description": "Remove Medivh's Arcane Brilliance talent from selected units"
             },
             {
               "command": "{shortCommand} PermaInvulnerable",
@@ -1270,7 +1270,7 @@
             },
             {
               "command": "{shortCommand} MedivhPolyBombPersistent",
-              "description": "Apply Medivh's Polybomb to all selected units"
+              "description": "Apply Medivh's Poly Bomb to all selected units"
             },
             {
               "command": "{shortCommand} GreymaneCursedBulletDamagePercentDamage 5",
@@ -1298,11 +1298,11 @@
               "defaultValue": "1"
             },
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the effect owner",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1340,7 +1340,7 @@
           "examples": [
             {
               "command": "{command} MedivhPolyBombPersistent",
-              "description": "Remove Medivh's Polybomb effect from selected unit(s)"
+              "description": "Remove Medivh's Poly Bomb effect from selected unit(s)"
             }
           ]
         },
@@ -1387,7 +1387,7 @@
           "examples": [
             {
               "command": "{command} Attack",
-              "description": "Play the Attack Animation for selected unit(s)"
+              "description": "Play the Attack animation for selected unit(s)"
             },
             {
               "command": "{shortCommand} Walk",
@@ -1414,7 +1414,7 @@
           "examples": [
             {
               "command": "{command} Attack",
-              "description": "Stop the Attack Animation for selected unit(s)"
+              "description": "Stop the Attack animation for selected unit(s)"
             },
             {
               "command": "{shortCommand} Walk",
@@ -1452,17 +1452,17 @@
         {
           "shortCommand": "guo",
           "command": "getunitownership",
-          "description": "Gets the Ownership (Player ID) of selected unit(s).",
+          "description": "Get the ownership (Player ID) of selected unit(s).",
           "uiAvailable": false,
           "parameters": [],
           "examples": [
             {
               "command": "{shortCommand}",
-              "description": "Gets the Ownership (Player ID) of selected unit(s)."
+              "description": "Get the ownership (Player ID) of selected unit(s)."
             },
             {
               "command": "{command}",
-              "description": "Gets the Ownership (Player ID) of selected unit(s)."
+              "description": "Get the ownership (Player ID) of selected unit(s)."
             }
           ]
         },
@@ -1488,7 +1488,7 @@
               "description": "Change ownership of all selected units to Player 1"
             },
             {
-              "command": "{shortCommand}",
+              "command": "{shortCommand} 6",
               "description": "Change all selected units' ownership to Player 6"
             }
           ]
@@ -1517,7 +1517,7 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "WeaponID",
+              "name": "WeaponId",
               "required": true,
               "description": "The ID of the weapon",
               "type": "string"
@@ -1541,7 +1541,7 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "WeaponID",
+              "name": "WeaponId",
               "required": true,
               "description": "The ID of the weapon",
               "type": "string"
@@ -1598,16 +1598,16 @@
           "description": [
             "Kill all units owned by a specific player.",
             "Unlike other commands that accept a player ID, this command also accepts Player 0 (Neutral).",
-            ">Note: In most maps, the Core is owned by Player 11 (left team) and Player 12 (right team). Killing it will instantly destroy the core and end the game."
+            ">Note: In most maps, the Core is owned by Player 11 (left team) and Player 12 (right team). Killing all units of Player 11 or 12 will instantly destroy that team's Core and end the game."
           ],
           "uiAvailable": false,
           "parameters": [
             {
               "name": "PlayerId",
               "required": false,
-              "description": "Defines which player to get all the units from.",
+              "description": "Defines which player's units to kill.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1650,18 +1650,18 @@
           "command": "removecollision",
           "description": [
             "Remove collision for selected unit(s).",
-            ">Note: This may conflict with non-collision units such as Medivh's Raven form. Avoid using this command on those units."
+            ">Note: Units that already have no collision (such as Medivh's Raven form) are unaffected."
           ],
           "uiAvailable": false,
           "parameters": [],
           "examples": [
             {
               "command": "{shortCommand}",
-              "description": "Disable Collision for selected unit(s)."
+              "description": "Remove collision for selected unit(s)."
             },
             {
               "command": "{command}",
-              "description": "Disable Collision for selected unit(s)."
+              "description": "Remove collision for selected unit(s)."
             }
           ]
         },
@@ -1673,15 +1673,15 @@
             "",
             "![https://i.imgur.com/7h8c7eE.gif](https://i.imgur.com/7h8c7eE.gif)",
             "",
-            "- Instant Abilities: Instant cast (e.g Varian Parry)",
-            "- Area Target/skillshot Abilities: Target to mouse location (e.g. Varian Lion's Fang)",
-            "- Unit Targeting Abilities: Target to the closest unit to the mouse location within a radius of 5 (e.g Varian Charge)",
+            "- Instant Abilities: Instant cast (e.g. Varian Parry)",
+            "- Area Target/Skillshot Abilities: Targets the mouse location (e.g. Varian Lion's Fang)",
+            "- Unit Targeting Abilities: Targets the closest unit to the mouse location within a radius of 5 (e.g. Varian Charge)",
             "",
             "*Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some crazy effects.*",
             "",
-            "For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `VoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast VP with ease.",
+            "For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `ZeratulVoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast Void Prison with ease.",
             "",
-            "You can enable up to 10 abilities at once, although the parameter doc below cannot list that many. However, adding too many may cause some casts to be skipped, as new orders cancel previous not-yet-issued ones. You may want to experiment a bit.",
+            "You can enable up to 10 abilities at once, although the parameter doc below cannot list that many. However, adding too many may cause some casts to be skipped, as new orders cancel previously queued orders that have not executed yet. You may want to experiment a bit.",
             "",
             ">Note: It simply issues orders automatically and will replace the current order, so auto casting some abilities may make it hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units more easily.",
             "",
@@ -1739,7 +1739,7 @@
       "_metadata": {
         "title": "Players",
         "name": "LibPlayers.galaxy",
-        "id": "LibPLYR",
+        "id": "libPLYR",
         "description": "Commands related to players, such as scoreboard, respawn timer, etc.",
         "overrideContent": null,
         "file": "./docs/usage/LibPlayers.md"
@@ -1762,7 +1762,7 @@
               "required": false,
               "description": "The Player ID for the quest stacks to be added",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1795,7 +1795,7 @@
               "required": false,
               "description": "The Player ID for the quest stacks to be removed",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1867,17 +1867,17 @@
         {
           "shortCommand": "ttt",
           "command": "toggletalenttree",
-          "description": "Toggle the display of the talents selection tree.",
+          "description": "Toggle the display of the talent selection tree.",
           "uiAvailable": false,
           "parameters": [],
           "examples": [
             {
               "command": "{shortCommand}",
-              "description": "Toggle the display of the talents selection tree."
+              "description": "Toggle the display of the talent selection tree."
             },
             {
               "command": "{command}",
-              "description": "Toggle the display of the talents selection tree."
+              "description": "Toggle the display of the talent selection tree."
             }
           ]
         },
@@ -1916,19 +1916,19 @@
             {
               "name": "PlayerId",
               "required": false,
-              "description": "The target player id to add the talent to.",
+              "description": "The target Player ID to add the talent to.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
             {
               "command": "{command} MedivhForceOfWillArcaneExplosion",
-              "description": "Add Medivh's Arcane Explosion Talent to whoever uses this command"
+              "description": "Add Medivh's Arcane Explosion talent to whoever uses this command"
             },
             {
               "command": "{shortCommand} MalfurionCelestialAlignment 2",
-              "description": "Add Malfurion's Celestial Alignment Talent to Player 2"
+              "description": "Add Malfurion's Celestial Alignment talent to Player 2"
             }
           ]
         },
@@ -1953,9 +1953,9 @@
             {
               "name": "PlayerId",
               "required": false,
-              "description": "The target player id to add the talent to.",
+              "description": "The target Player ID to add the talent to.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -1981,7 +1981,7 @@
           "shortCommand": "sat",
           "command": "selectalltalent",
           "description": [
-            "Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blade+Smash+Taunt and triple banners?",
+            "Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blades+Smash+Taunt and triple banners?",
             ">Note: This uses the built-in `libGame_gf_TalentsChooseTalentForPlayer()` function, which adds talents for the player's current hero only. Summoned hero units do not count. Unlike the `addalltalent` command, this works reliably most of the time."
           ],
           "uiAvailable": false,
@@ -1989,9 +1989,9 @@
             {
               "name": "PlayerId",
               "required": false,
-              "description": "The target player id to select the talents for.",
+              "description": "The target Player ID to select the talents for.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2005,11 +2005,11 @@
             },
             {
               "command": "{shortCommand} 6",
-              "description": "Select all the talents for player 6"
+              "description": "Select all the talents for Player 6"
             },
             {
               "command": "{command} 6",
-              "description": "Select all the talents for player 6"
+              "description": "Select all the talents for Player 6"
             }
           ]
         },
@@ -2018,7 +2018,7 @@
           "command": "removetalent",
           "description": [
             "Remove a talent from a player, generally found in `<CTalent id=\"xxxx\">`.",
-            ">Note: Some of the talents won't work, so you might want to experiment a bit."
+            ">Note: Some talents may not be fully removed (e.g. lingering behaviors), so you might want to experiment a bit."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -2031,19 +2031,19 @@
             {
               "name": "PlayerId",
               "required": false,
-              "description": "The target player id to remove the talent from.",
+              "description": "The target Player ID to remove the talent from.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
             {
               "command": "{command} MedivhForceOfWillArcaneExplosion",
-              "description": "Remove Medivh's Arcane Explosion Talent from whoever uses this command"
+              "description": "Remove Medivh's Arcane Explosion talent from whoever uses this command"
             },
             {
               "command": "{shortCommand} MalfurionCelestialAlignment 2",
-              "description": "Remove Malfurion's Celestial Alignment Talent from Player 2"
+              "description": "Remove Malfurion's Celestial Alignment talent from Player 2"
             }
           ]
         },
@@ -2053,7 +2053,7 @@
           "description": [
             "Remove all talents from a player.",
             "The `HeroId` can be either the ID of `<CHero id=\"xxx\">`, which will remove all of the talents from that hero from the player, or it can be `ALL`, which will remove ALL the talents in the game from the player.",
-            ">Note: Some of the talents won't work, so you might want to experiment a bit."
+            ">Note: Some talents may not be fully removed (e.g. lingering behaviors), so you might want to experiment a bit."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -2068,7 +2068,7 @@
               "required": false,
               "description": "The target player ID from which to remove the talent.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2110,7 +2110,7 @@
             },
             {
               "command": "{shortCommand} MaievUmbralBindPursuitOfVengeance",
-              "description": "Enable Maiev's Pursuit Of Vengeance talent"
+              "description": "Enable Maiev's Pursuit of Vengeance talent"
             }
           ]
         },
@@ -2136,8 +2136,8 @@
               "description": "Disable Rag's Lava Wave talent, similar to ARAM."
             },
             {
-              "command": "{shortCommand} MaievUmbralBindPursuitOfVengeance 0",
-              "description": "Disable Maiev's Pursuit Of Vengeance talent"
+              "command": "{shortCommand} MaievUmbralBindPursuitOfVengeance",
+              "description": "Disable Maiev's Pursuit of Vengeance talent"
             }
           ]
         },
@@ -2194,9 +2194,9 @@
             {
               "name": "PlayerId",
               "required": false,
-              "description": "The player id for the modification to be applied.",
+              "description": "The Player ID for the modification to be applied.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2223,15 +2223,15 @@
             {
               "name": "Action",
               "required": true,
-              "description": "Choose the action of the command. (set = set the respawn location at camera location, reset = reset all respawn locations)",
+              "description": "Choose the action of the command. (set = set the respawn location at camera location, reset = reset the respawn location to its default)",
               "type": "string"
             },
             {
               "name": "PlayerId/all",
               "required": false,
-              "description": "The player id for the respawn modification to take effect; use \"all\" for all players.",
+              "description": "The Player ID for the respawn modification to take effect; use \"all\" for all players.",
               "type": "integer/string",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2245,11 +2245,11 @@
             },
             {
               "command": "{command} set 6",
-              "description": "Set the respawn point for player 6 at the current camera location"
+              "description": "Set the respawn point for Player 6 at the current camera location"
             },
             {
               "command": "{shortCommand} reset 2",
-              "description": "Reset player 2's respawn point to the default location"
+              "description": "Reset Player 2's respawn point to the default location"
             },
             {
               "command": "{shortCommand} reset all",
@@ -2276,7 +2276,7 @@
           "examples": [
             {
               "command": "{shortCommand} Cutscenes/GameUI_InvulnerableOverlay.StormCutscene",
-              "description": "Set the overlay to \"Invulnerable\", e.g Divine Shield / Sanctification."
+              "description": "Set the overlay to \"Invulnerable\", e.g. Divine Shield / Sanctification."
             },
             {
               "command": "{command} cutscenes\\gameui_gorgeoverlay.stormcutscene",
@@ -2308,13 +2308,13 @@
             "Directly get a catalog value (i.e., XML data) for a player.",
             "",
             "The `CatalogReference` string consists of three parts: `<Category Type>,<Category Entry>,<Catalog Field Path>` separated by commas, where:",
-            "- `<Category Type>`: The type of the catalog, which is usually the second word of the entry. Take `CBehaviorBuff` as an example \u2014 it consists of three parts:",
+            "- `<Catalog Type>`: The type of the catalog, which is usually the second word of the entry. Take `CBehaviorBuff` as an example \u2014 it consists of three parts:",
             "  - `C` (Catalog)",
             "  - `Behavior` (Type) `<-- This One`",
             "  - `Buff` (Sub-Type)",
             "  - The value is the second \"Capitalized Word\": `Behavior`. Similarly, for `CAbilEffectInstant` the value will be `Abil`, and for `CValidatorPlayerTalent` it will be `Validator`.",
-            "- `<Category Entry>`: The ID of the target Category. (`id=\"xxx\"`)",
-            "- `<Catalog Field Path>`: The field path of the targeted `<Category Entry>`.",
+            "- `<Catalog Entry>`: The ID of the target catalog entry. (`id=\"xxx\"`)",
+            "- `<Catalog Field Path>`: The field path of the targeted `<Catalog Entry>`.",
             "  - Nested levels use `.` for representation. If the target field is not `value=\"xxx\"`, it must also be nested.",
             "  - Arrays use `[n]` to specify the numeric order",
             "  - If an entry can exist multiple times with different indexes, such as `<Flags>`, use `[Index]`, such as `Flags[AllowSelfCast]`",
@@ -2404,11 +2404,11 @@
               "type": "string"
             },
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
-              "description": "The Player ID for the catalog modification",
+              "description": "The Player ID to read the catalog value for",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2442,12 +2442,12 @@
           "shortCommand": "mcl",
           "command": "modifycatalog",
           "description": [
-            "Directly modify a Catalog value (a.k.a. XML data) for a player at runtime.",
+            "Directly modify a catalog value (i.e., XML data) for a player at runtime.",
             "",
             "For how to obtain and construct `CatalogReference`, please refer to the [`getcatalog`](LibPlayers.md#-command-getcatalog) command.",
             "",
             "**Caveats:**",
-            " - Some of the fields are READ-ONLY, meaning they cannot be modified, e.g `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh's Raven form). This would require an override to the XML instead (see [modding.md](modding.md)).",
+            " - Some of the fields are READ-ONLY, meaning they cannot be modified, e.g. `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh's Raven form). This would require an override to the XML instead (see [modding.md](../modding.md)).",
             " - The catalog modification is applied after parental inheritance, meaning it is not possible to modify a parent (`parent=\"xxx\"`) and have the change apply to all child catalogs. You must apply it to each child catalog individually.",
             " - It is not possible to \"create\" a value that does not exist after the map has loaded. Only existing values (after inheriting from a parent) can be modified."
           ],
@@ -2466,11 +2466,11 @@
               "type": "float"
             },
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the catalog modification",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2541,11 +2541,11 @@
               "type": "float"
             },
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the catalog modification",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2606,7 +2606,7 @@
               "required": false,
               "description": "The Player ID for the XP to be given to",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             },
             {
               "name": "SourceId",
@@ -2642,11 +2642,11 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the AI to be enabled/disabled",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2675,11 +2675,11 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the AI to be enabled",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2708,11 +2708,11 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The Player ID for the AI to be disabled",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             }
           ],
           "examples": [
@@ -2758,14 +2758,14 @@
           "uiAvailable": false,
           "parameters": [
             {
-              "name": "PlayerID",
+              "name": "PlayerId",
               "required": false,
               "description": "The player ID for the AI difficulty setting.",
               "type": "integer",
-              "defaultValue": "The player id of whoever used this command."
+              "defaultValue": "The Player ID of whoever used this command."
             },
             {
-              "name": "DifficultyID",
+              "name": "DifficultyId",
               "required": false,
               "description": "The difficulty to be set",
               "type": "integer",
@@ -2801,7 +2801,7 @@
         "description": "A Builder Library that allows you to place objects anywhere on the map.",
         "overrideContent": [
           "**This system is still in early development.**",
-          "Builder mode lets you place objects anywhere on the map. Units will continuously teleport to your cursor (following it). Remember to select `/ac` and `ts` in the QA menu (these will be added automatically in a future update).",
+          "Builder mode lets you place objects anywhere on the map. Units will continuously teleport to your cursor (following it). Remember to enable `/ac` and `ts` in the QA menu, or use the [`alliancecontrolteamselection`](LibUtilities.md#-command-alliancecontrolteamselection) command.",
           "To use builder mode, select one or more units and press `backspace`. Builder mode will then be activated and you can place the units where you like.",
           "To place the unit(s), press `backspace` again to deactivate builder mode."
         ],
@@ -2837,8 +2837,8 @@
         "overrideContent": [
           "**This system is still in early development.**",
           "Free Camera Mode lets you use the `Middle Mouse Wheel` to freely change your camera angle and direction.",
-          "To enable or disable, simply use the chat command `tfc` or `togglefreecamera`!",
-          ">Note: Camera pan (moving the camera by pushing the mouse to the edge) will be disabled when free camera mode is active"
+          "To enable or disable it, simply use the chat command `tfc` or `togglefreecamera`!",
+          ">Note: Camera pan (moving the camera by pushing the mouse to the edge) will be disabled when Free Camera Mode is active."
         ],
         "file": "./docs/usage/LibFreeCameraMode.md"
       }

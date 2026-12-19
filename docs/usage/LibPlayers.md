@@ -1,7 +1,7 @@
 ---
 title: 📚 Players Library
 nav_order: 3
-last_modified_date: Sat, 19 Dec 2026 07:52:19 GMT
+last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
 parent: 💻 Usage
 ---
 
@@ -36,8 +36,8 @@ The `HeroId` can be either the ID of `<CHero id="xxx">`, which will add all of t
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to add the talent to.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The target Player ID to add the talent to.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -76,7 +76,7 @@ Add a specific amount of quest stacks to a player.
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the quest stacks to be added
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -111,15 +111,15 @@ Add a talent to a player, generally found in `<CTalent id="xxxx">`.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to add the talent to.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The target Player ID to add the talent to.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
     > addtalent MedivhForceOfWillArcaneExplosion
-    	(Add Medivh's Arcane Explosion Talent to whoever uses this command)
+    	(Add Medivh's Arcane Explosion talent to whoever uses this command)
     > adt MalfurionCelestialAlignment 2
-    	(Add Malfurion's Celestial Alignment Talent to Player 2)
+    	(Add Malfurion's Celestial Alignment talent to Player 2)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -131,7 +131,7 @@ Add a talent to a player, generally found in `<CTalent id="xxxx">`.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`difficultyai` | `diffai`) `[PlayerID]` `[DifficultyID]`
+(`difficultyai` | `diffai`) `[PlayerId]` `[DifficultyId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -158,12 +158,12 @@ The difficulty settings are below:
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The player ID for the AI difficulty setting.
-    	Default:	The player id of whoever used this command.
-    [DifficultyID]
+    	Default:	The Player ID of whoever used this command.
+    [DifficultyId]
     	Required:	false
     	Type:		integer
     	Usage:		The difficulty to be set
@@ -190,7 +190,7 @@ The difficulty settings are below:
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`disableai` | `disai`) `[PlayerID]`
+(`disableai` | `disai`) `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -200,11 +200,11 @@ Disable AI for a player.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the AI to be disabled
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -243,8 +243,8 @@ Disable a talent for all players. Generally found in `<CTalent id="xxxx">`.
 {: .no_toc }
     > disabletalent RagnarosLavaWave
     	(Disable Rag's Lava Wave talent, similar to ARAM.)
-    > dist MaievUmbralBindPursuitOfVengeance 0
-    	(Disable Maiev's Pursuit Of Vengeance talent)
+    > dist MaievUmbralBindPursuitOfVengeance
+    	(Disable Maiev's Pursuit of Vengeance talent)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -256,7 +256,7 @@ Disable a talent for all players. Generally found in `<CTalent id="xxxx">`.
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`enableai` | `enai`) `[PlayerID]`
+(`enableai` | `enai`) `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -266,11 +266,11 @@ Enable AI for a player.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the AI to be enabled
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -309,7 +309,7 @@ Enable a disabled talent for all players. Generally found in `<CTalent id="xxxx"
     > enabletalent RagnarosLavaWave
     	(Enable Rag's Lava Wave talent, which was disabled in ARAM.)
     > ent MaievUmbralBindPursuitOfVengeance
-    	(Enable Maiev's Pursuit Of Vengeance talent)
+    	(Enable Maiev's Pursuit of Vengeance talent)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -349,7 +349,7 @@ The `SourceId` is an integer with the following values:
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the XP to be given to
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
     [SourceId]
     	Required:	false
     	Type:		integer
@@ -375,20 +375,20 @@ The `SourceId` is an integer with the following values:
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`getcatalog` | `gcl`) `<CatalogReference>` `[PlayerID]`
+(`getcatalog` | `gcl`) `<CatalogReference>` `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
 Directly get a catalog value (i.e., XML data) for a player.
 
 The `CatalogReference` string consists of three parts: `<Category Type>,<Category Entry>,<Catalog Field Path>` separated by commas, where:
-- `<Category Type>`: The type of the catalog, which is usually the second word of the entry. Take `CBehaviorBuff` as an example — it consists of three parts:
+- `<Catalog Type>`: The type of the catalog, which is usually the second word of the entry. Take `CBehaviorBuff` as an example — it consists of three parts:
   - `C` (Catalog)
   - `Behavior` (Type) `<-- This One`
   - `Buff` (Sub-Type)
   - The value is the second "Capitalized Word": `Behavior`. Similarly, for `CAbilEffectInstant` the value will be `Abil`, and for `CValidatorPlayerTalent` it will be `Validator`.
-- `<Category Entry>`: The ID of the target Category. (`id="xxx"`)
-- `<Catalog Field Path>`: The field path of the targeted `<Category Entry>`.
+- `<Catalog Entry>`: The ID of the target catalog entry. (`id="xxx"`)
+- `<Catalog Field Path>`: The field path of the targeted `<Catalog Entry>`.
   - Nested levels use `.` for representation. If the target field is not `value="xxx"`, it must also be nested.
   - Arrays use `[n]` to specify the numeric order
   - If an entry can exist multiple times with different indexes, such as `<Flags>`, use `[Index]`, such as `Flags[AllowSelfCast]`
@@ -475,11 +475,11 @@ To get a reference to the armor value against Structures, the `CatalogReference`
     	Required:	true
     	Type:		string
     	Usage:		The Reference to the specific catalog field
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The Player ID for the catalog modification
-    	Default:	The player id of whoever used this command.
+    	Usage:		The Player ID to read the catalog value for
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -506,16 +506,16 @@ To get a reference to the armor value against Structures, the `CatalogReference`
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`modifycatalog` | `mcl`) `<CatalogReference>` `<value>` `[PlayerID]`
+(`modifycatalog` | `mcl`) `<CatalogReference>` `<value>` `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
-Directly modify a Catalog value (a.k.a. XML data) for a player at runtime.
+Directly modify a catalog value (i.e., XML data) for a player at runtime.
 
 For how to obtain and construct `CatalogReference`, please refer to the [`getcatalog`](LibPlayers.md#-command-getcatalog) command.
 
 **Caveats:**
- - Some of the fields are READ-ONLY, meaning they cannot be modified, e.g `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh's Raven form). This would require an override to the XML instead (see [modding.md](modding.md)).
+ - Some of the fields are READ-ONLY, meaning they cannot be modified, e.g. `Unit,HeroChromie,PlaneArray[Air]` (Unable to make Chromie become an air unit like Medivh's Raven form). This would require an override to the XML instead (see [modding.md](../modding.md)).
  - The catalog modification is applied after parental inheritance, meaning it is not possible to modify a parent (`parent="xxx"`) and have the change apply to all child catalogs. You must apply it to each child catalog individually.
  - It is not possible to "create" a value that does not exist after the map has loaded. Only existing values (after inheriting from a parent) can be modified.
 
@@ -529,11 +529,11 @@ For how to obtain and construct `CatalogReference`, please refer to the [`getcat
     	Required:	true
     	Type:		float
     	Usage:		The value to be set for the specified catalog field
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the catalog modification
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -560,7 +560,7 @@ For how to obtain and construct `CatalogReference`, please refer to the [`getcat
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`modifycatalogvalue` | `mcv`) `<CatalogType>` `<CatalogEntry>` `<CatalogField>` `<value>` `[PlayerID]`
+(`modifycatalogvalue` | `mcv`) `<CatalogType>` `<CatalogEntry>` `<CatalogField>` `<value>` `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -592,11 +592,11 @@ This is similar to the [`modifycatalog`](LibPlayers.md#-command-modifycatalog) c
     	Required:	true
     	Type:		float
     	Usage:		The value to be set for the specified catalog field
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the catalog modification
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -629,7 +629,7 @@ This is similar to the [`modifycatalog`](LibPlayers.md#-command-modifycatalog) c
 {: .no_toc }
 Remove all talents from a player.
 The `HeroId` can be either the ID of `<CHero id="xxx">`, which will remove all of the talents from that hero from the player, or it can be `ALL`, which will remove ALL the talents in the game from the player.
->Note: Some of the talents won't work, so you might want to experiment a bit.
+>Note: Some talents may not be fully removed (e.g. lingering behaviors), so you might want to experiment a bit.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -641,7 +641,7 @@ The `HeroId` can be either the ID of `<CHero id="xxx">`, which will remove all o
     	Required:	false
     	Type:		integer
     	Usage:		The target player ID from which to remove the talent.
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -680,7 +680,7 @@ Remove a specific amount of quest stacks from a player.
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the quest stacks to be removed
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -704,7 +704,7 @@ Remove a specific amount of quest stacks from a player.
 ### 📝 Description: 
 {: .no_toc }
 Remove a talent from a player, generally found in `<CTalent id="xxxx">`.
->Note: Some of the talents won't work, so you might want to experiment a bit.
+>Note: Some talents may not be fully removed (e.g. lingering behaviors), so you might want to experiment a bit.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -715,15 +715,15 @@ Remove a talent from a player, generally found in `<CTalent id="xxxx">`.
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to remove the talent from.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The target Player ID to remove the talent from.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
     > removetalent MedivhForceOfWillArcaneExplosion
-    	(Remove Medivh's Arcane Explosion Talent from whoever uses this command)
+    	(Remove Medivh's Arcane Explosion talent from whoever uses this command)
     > rmt MalfurionCelestialAlignment 2
-    	(Remove Malfurion's Celestial Alignment Talent from Player 2)
+    	(Remove Malfurion's Celestial Alignment talent from Player 2)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -773,12 +773,12 @@ Modify the respawn point for a player. Either at the current camera location or 
     <Action>
     	Required:	true
     	Type:		string
-    	Usage:		Choose the action of the command. (set = set the respawn location at camera location, reset = reset all respawn locations)
+    	Usage:		Choose the action of the command. (set = set the respawn location at camera location, reset = reset the respawn location to its default)
     [PlayerId/all]
     	Required:	false
     	Type:		integer/string
-    	Usage:		The player id for the respawn modification to take effect; use "all" for all players.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The Player ID for the respawn modification to take effect; use "all" for all players.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -787,9 +787,9 @@ Modify the respawn point for a player. Either at the current camera location or 
     > rsp set
     	(Set the respawn point to the current camera location for the player who uses the command)
     > respawnpoint set 6
-    	(Set the respawn point for player 6 at the current camera location)
+    	(Set the respawn point for Player 6 at the current camera location)
     > rsp reset 2
-    	(Reset player 2's respawn point to the default location)
+    	(Reset Player 2's respawn point to the default location)
     > rsp reset all
     	(Reset all players' respawn points to their default locations (Hall of Storms).)
 
@@ -838,7 +838,7 @@ Override the current respawn timer for all players.
 
 ### 📝 Description: 
 {: .no_toc }
-Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blade+Smash+Taunt and triple banners?
+Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blades+Smash+Taunt and triple banners?
 >Note: This uses the built-in `libGame_gf_TalentsChooseTalentForPlayer()` function, which adds talents for the player's current hero only. Summoned hero units do not count. Unlike the `addalltalent` command, this works reliably most of the time.
 
 ### ⚙️ Parameters:
@@ -846,8 +846,8 @@ Select all talents for a player. Ever wonder what a Q and AA build Zeratul at th
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The target player id to select the talents for.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The target Player ID to select the talents for.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -856,9 +856,9 @@ Select all talents for a player. Ever wonder what a Q and AA build Zeratul at th
     > selectalltalent
     	(Select all the talents for whoever uses the command)
     > sat 6
-    	(Select all the talents for player 6)
+    	(Select all the talents for Player 6)
     > selectalltalent 6
-    	(Select all the talents for player 6)
+    	(Select all the talents for Player 6)
 
 ### 🖼 UI Availability:
 {: .no_toc }
@@ -918,7 +918,7 @@ Set the in-game overlay (e.g., the golden overlay for Uther's Divine Shield).
 ### 💡 Examples:
 {: .no_toc }
     > sol Cutscenes/GameUI_InvulnerableOverlay.StormCutscene
-    	(Set the overlay to "Invulnerable", e.g Divine Shield / Sanctification.)
+    	(Set the overlay to "Invulnerable", e.g. Divine Shield / Sanctification.)
     > setoverlay cutscenes\gameui_gorgeoverlay.stormcutscene
     	(Set the overlay to Stitches' Gorge.)
 
@@ -954,8 +954,8 @@ You can obtain these fields from `ScoreValueData.xml` in `heroesdata.stormmod`
     [PlayerId]
     	Required:	false
     	Type:		integer
-    	Usage:		The player id for the modification to be applied.
-    	Default:	The player id of whoever used this command.
+    	Usage:		The Player ID for the modification to be applied.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -976,7 +976,7 @@ You can obtain these fields from `ScoreValueData.xml` in `heroesdata.stormmod`
 
 ### #️⃣ Syntax:
 {: .no_toc }
-(`toggleai` | `togai`) `[PlayerID]`
+(`toggleai` | `togai`) `[PlayerId]`
 
 ### 📝 Description: 
 {: .no_toc }
@@ -986,11 +986,11 @@ Toggle AI for a player.
 
 ### ⚙️ Parameters:
 {: .no_toc }
-    [PlayerID]
+    [PlayerId]
     	Required:	false
     	Type:		integer
     	Usage:		The Player ID for the AI to be enabled/disabled
-    	Default:	The player id of whoever used this command.
+    	Default:	The Player ID of whoever used this command.
 
 ### 💡 Examples:
 {: .no_toc }
@@ -1074,7 +1074,7 @@ Toggle whether to pause the game when viewing talents, similar to the Heroes tut
 
 ### 📝 Description: 
 {: .no_toc }
-Toggle the display of the talents selection tree.
+Toggle the display of the talent selection tree.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -1083,9 +1083,9 @@ Toggle the display of the talents selection tree.
 ### 💡 Examples:
 {: .no_toc }
     > ttt
-    	(Toggle the display of the talents selection tree.)
+    	(Toggle the display of the talent selection tree.)
     > toggletalenttree
-    	(Toggle the display of the talents selection tree.)
+    	(Toggle the display of the talent selection tree.)
 
 ### 🖼 UI Availability:
 {: .no_toc }

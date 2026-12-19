@@ -1,7 +1,7 @@
 ---
 title: 🎞 Dehaka With Spawn Brush Ability
 nav_order: 1
-last_modified_date: Sat, 09 May 2026 17:26:41 GMT
+last_modified_date: Sat, 19 Dec 2026 08:47:55 GMT
 parent: 🖼 Community Showcases
 ---
 
@@ -11,7 +11,7 @@ parent: 🖼 Community Showcases
 
 **Author:** [KurumiStella](https://github.com/Kurumi-Stella/Heroes-of-the-storm-random-maps)
 
-Regular Dehaka, but with an extra ability to spawn a brush anywhere! You can Brushstalk (Z), get movement speed, etc, anywhere you like!
+Regular Dehaka, but with an extra ability to spawn a brush anywhere! You can Brushstalk (Z), get movement speed, etc., anywhere you like!
 
 <video src="https://i.imgur.com/S1gRZho.mp4" controls></video>
 

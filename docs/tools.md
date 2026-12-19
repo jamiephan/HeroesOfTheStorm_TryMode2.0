@@ -1,7 +1,7 @@
 ---
 title: 🛠️ Tools and Utilities
 nav_order: 4
-last_modified_date: 2026-12-19 14:50:00
+last_modified_date: 2026-12-19 16:50:00
 ---
 
 # 🛠️ Tools and Utilities
@@ -16,7 +16,7 @@ last_modified_date: 2026-12-19 14:50:00
 
 - [Node.js](https://nodejs.org): (Latest or LTS should be fine)
 
-After installing the applications above, run `npm install` in this directory.
+After installing the application above, run `npm install` in this directory.
 
 ### Configuration
 
@@ -30,11 +30,11 @@ The current values required are:
 
 |Key|Type|Description|Default Value|
 |-|-|-|-|
-| `HEROES_OF_THE_STORM_INSTALL_LOCATION` | String | The location of HotS game file. (The main location, which should contain folders such as `HeroesData`, `Support`, `Versions` and files such as `.build.info`. |`C:/Program Files/Heroes of the Storm`|
+| `HEROES_OF_THE_STORM_INSTALL_LOCATION` | String | The location of HotS game file. (The main location, which should contain folders such as `HeroesData`, `Support`, `Versions` and files such as `.build.info`.) |`C:/Program Files/Heroes of the Storm`|
 | `TOOLS_USE_CASC_ONLINE_MODE` | Bool | Whether to use the online data when extracting game files (will not extract from `HEROES_OF_THE_STORM_INSTALL_LOCATION`) |`false`|
 | `TOOLS_KEEP_CASC_ONLINE_MODE_CACHE` | Bool | Whether to cache the online data files |`true`|
 | `TOOLS_CASC_ONLINE_MODE_CACHE_DIR_NAME` | String | The directory name (inside the OS temp dir) used to store the online CASC cache. Used by both extraction and `npm run util:clearcasccache`. |`trymode20_online_casc_cache`|
-| `TOOLS_XML_MAIN_XML_PATH` | String | The location of `base.stormdata/gamedata.xml` file.|`./(10)trymemode.stormmap/base.stormdata/GameData.xml`|
+| `TOOLS_XML_MAIN_XML_PATH` | String | The location of `base.stormdata/GameData.xml` file.|`./(10)trymemode.stormmap/base.stormdata/GameData.xml`|
 | `TOOLS_XML_MODS_DIR` | String | The location where the XML mods are stored.|`./(10)trymemode.stormmap/base.stormdata/Mods`|
 | `TOOLS_GAMEDATA_DIR` | String | The location of `base.stormdata` directory.|`./(10)trymemode.stormmap/base.stormdata`|
 | `TOOLS_S2MA_SAVE_LOCATION` | String | The save location for `*.s2ma` files.|`./s2ma`|
@@ -84,13 +84,13 @@ To view or extract them, I suggest using [MPQ Editor](http://www.zezula.net/en/m
 
 ---
 
-### Tool - Automatically generate `GameData.XML`
+### Tool - Automatically generate `GameData.xml`
 
 **Command**: `npm run build:xml`
 
-> Use `npm run watch:xml` for automatically run the command above when the files were changed
+> Use `npm run watch:xml` to automatically run the command above when files change.
 
-This tool automatically generates `GameData.XML` under `./(10)trymemode.stormmap/base.stormdata`, including all XML files in `./(10)trymemode.stormmap/base.stormdata/Mods` by scanning through all subdirectories. 
+This tool automatically generates `GameData.xml` under `./(10)trymemode.stormmap/base.stormdata`, including all XML files in `./(10)trymemode.stormmap/base.stormdata/Mods` by scanning through all subdirectories. 
 
 {: .note }
 >Note: It **will ignore** any files that do not end with `.xml` (case-insensitive) and **does not** validate XML syntax.
@@ -115,11 +115,11 @@ Output files are named `{map}-patch-{composition}-{YYYYMMDD_HHmmSS}.stormmap`.
 
 #### Interactive Mode
 
-If you did not pass in the command line options for maps, compositions, or output folder, the tool will prompt you interactively for each of them.
+If you do not pass in the command line options for maps, compositions, or output folder, the tool will prompt you interactively for each of them.
 
 #### Command Line Options
 
-Without options it asks for the maps, compositions and output folder interactively. To skip a question, pass the option after `--`:
+To skip a question, pass the option after `--`:
 
 | Option | Alias | Description |
 |-|-|-|
@@ -148,17 +148,17 @@ For example `<CAbilEffectInstant id="ZeratulCleave">` will map to `<CBehaviorAbi
 
 This allows you to freely add any ability to any hero (it will appear in the items bar — the top bar where active items like Ice Block and Cleanse are placed).
 
-To do so, add the behavior to the selected units (e.g using the chat command [`addbehavior MZeratulCleave`](./usage/LibUnits.md#-command-addbehavior))
+To do so, add the behavior to the selected units (e.g. using the chat command [`addbehavior MZeratulCleave`](./usage/LibUnits.md#-command-addbehavior))
 
 {: .note }
-> Note that some abilities have special requirements. For example, ultimates may require `Ultimate1Unlocked` or `Ultimate2Unlocked` behavior — you will need to add these to the unit as well (e.g chat command `adb Ultimate2Unlocked`). Details on each ability's requirements will be shown inside the generated XML file.
+> Note that some abilities have special requirements. For example, ultimates may require `Ultimate1Unlocked` or `Ultimate2Unlocked` behavior — you will need to add these to the unit as well (e.g. chat command `adb Ultimate2Unlocked`). Details on each ability's requirements will be shown inside the generated XML file.
 
 {: .note }
 > Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
 
 The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/AbilityMimic.xml`. You can change it with `.env` variable: `TOOLS_MIMC_ABILITY_XML_GENERATION_LOCATION`
 
-Demo: Alarak with Zeratul's Cleave, VP, 2 banner from Varian, Gazlowe's Turret 
+Demo: Alarak with Zeratul's Cleave and Void Prison, 2 banners from Varian, and Gazlowe's Turret
 
 ![Alarak with extra abilities](https://i.imgur.com/11ogJyt.png)
 
@@ -168,12 +168,12 @@ Demo: Alarak with Zeratul's Cleave, VP, 2 banner from Varian, Gazlowe's Turret
 
 **Command**: `npm run build:mimicbehaviors`
 
-This tool searches through all `<CBehaviorBuff>` entries and maps each to a *toggleable* hotkey button, similar to how Ice Block / Spell Shield works.
+This tool searches through all `<CBehaviorBuff>` entries and maps each to a *toggleable* hotkey button, similar to how Ice Block / Spell Shield work.
 
-This will generate an ability with the prefixed `MB`. For example, the behavior `AurielResurrectLightSpeedControllerBehavior` (The behavior that gives massive movement speed to units that are resurrected by Auriel Lv20 Resurrection talent) will generate an ability `MBAurielResurrectLightSpeedControllerBehavior`, You can add this ability as a behavior to units using the chat command [`addbehavior MBAurielResurrectLightSpeedControllerBehavior`](./usage/LibUnits.md#-command-addbehavior).
+This will generate an ability with the prefix `MB`. For example, the behavior `AurielResurrectLightSpeedControllerBehavior` (The behavior that gives massive movement speed to units that are resurrected by Auriel's level 20 Resurrect talent, Light Speed) will generate an ability `MBAurielResurrectLightSpeedControllerBehavior`. You can add this ability as a behavior to units using the chat command [`addbehavior MBAurielResurrectLightSpeedControllerBehavior`](./usage/LibUnits.md#-command-addbehavior).
 
 {: .note }
-> Note: This will also respect the game settings, e.g Stuns and Silences will disable hotkey bars. Therefore it is not recommended to use `MBPermaStun` (Behavior Buff: `PermaStun`) or `MBPermaSilence` (Behavior Buff: `PermaSilence`) since you cannot activate it again to cancel it. You will need to respawn / remove the behavior (not the ability but actual behavior buff) if you would like to regain control.
+> Note: This will also respect the game settings, e.g. Stuns and Silences will disable hotkey bars. Therefore it is not recommended to use `MBPermaStun` (Behavior Buff: `PermaStun`) or `MBPermaSilence` (Behavior Buff: `PermaSilence`) since you cannot activate it again to cancel it. You will need to respawn / remove the behavior (not the ability but actual behavior buff) if you would like to regain control.
 
 {: .note }
 > Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
@@ -188,12 +188,12 @@ The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mod
 
 This tool searches through all `<CModel>` entries and maps each to a `<CUnit>`, which can then be controlled on the map.
 
-This will generate a unit with the prefixed `UN`. For instance, the model `RetreatPing` (White Flag retreat ping model) will have a unit `UNRetreatPing`, You can summon this unit using the chat command: [`summon UNRetreatPing`](./usage/LibUnits.md#-command-summon).
+This will generate a unit with the prefix `UN`. For instance, the model `RetreatPing` (White Flag retreat ping model) will have a unit `UNRetreatPing`. You can summon this unit using the chat command: [`summon UNRetreatPing`](./usage/LibUnits.md#-command-summon).
 
 {: .note }
 > Note: After generation, it will run a function similar to `npm run build:xml` once, since it's an XML mod after all.
 
-The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/ModelMimic.xml` You can change it with `.env` variable: `TOOLS_MIMC_MODEL_XML_GENERATION_LOCATION`
+The generated XML file location is: `./(10)trymemode.stormmap/base.stormdata/Mods/GameData/HeroesMod/ModelMimic.xml`. You can change it with `.env` variable: `TOOLS_MIMC_MODEL_XML_GENERATION_LOCATION`
 
 ---
 
@@ -210,9 +210,9 @@ Modify the following lines by removing the leading `//`:
  - Line `2` (at the top): Change `// include "ModuleMimicLibs/MimicLibsLoader"` to `include "ModuleMimicLibs/MimicLibsLoader"`
  - Line `23` (inside the `libTRYM_InitLibraries()` function): Change `// libMICL_InitLib();` to `libMICL_InitLib();`
 
-The Mimic Libs will be taken from `heroesdata.stormmod/base.stormmod/TriggerLibs`.
+The Mimic Libs will be taken from `heroesdata.stormmod/base.stormdata/TriggerLibs`.
 
-Currently will mimic (AI and Native Libs is excluded):
+Currently mimicked libraries (AI and Native Libs are excluded):
 
 - `GameDataHelperLib.galaxy`
 - `GameDataHelperLib_h.galaxy`
@@ -233,27 +233,27 @@ Currently will mimic (AI and Native Libs is excluded):
 
 #### Internal Library Mimics
 
-Mimic Libraries are identical to internal trigger libs (Created by Blizzard). However, due to some restrictions, some functionalities cannot be easily used (for example it will detect whether it is a development build or production build, to prevent normal users accessing the commands.)
+Mimic Libraries are identical to internal trigger libs (Created by Blizzard). However, due to some restrictions, some functionalities cannot be easily used (for example it will detect whether it is a development build or production build, to prevent normal users from accessing the commands.)
 
 >TODO: Find out what causes LibAIAI.galaxy to crash the map when mimicked. Currently that lib is excluded from mimicking. 
 
 Hence, I have created a mimic lib that is identical to internal libs, but modified a few things automatically.
 
-##### Renamed all triggers, variables, function etc.
+##### Renamed all triggers, variables, functions, etc.
 
-To prevent conflict with the original library, I have renamed the prefix name to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will be changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
+To prevent conflicts with the original library, I have renamed the prefix to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will be changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
 
 ##### Changed Game Cheat Detection (Dev/Prod build detect)
 
-Since there are two ways that Blizzard detect whether does the game are in dev mode (maybe by different Blizzard Staff), some of the triggers have them both validated:
+Since there are two ways that Blizzard detects whether the game is in dev mode (maybe written by different Blizzard staff), some of the triggers validate both:
 
     if (!((libCore_gv_dEBUGDebuggingEnabled == true))) {
         return false;
     }
 
-This is most commonly used, however it can be easily bypassed, as `libCore_gv_dEBUGDebuggingEnabled` is just a variable that can be overwritten, which is already done in `libDEBUG.galaxy`.
+This is most commonly used, however it can be easily bypassed, as `libCore_gv_dEBUGDebuggingEnabled` is just a variable that can be overwritten, which is already done in `LibModuleLoader.galaxy`.
 
-However, another checking method on some triggers can not bypass:
+However, another checking method used by some triggers cannot be bypassed:
 
     if (!((GameCheatsEnabled(c_gameCheatCategoryDevelopment) == true))) {
         return false;
@@ -261,23 +261,23 @@ However, another checking method on some triggers can not bypass:
 
 Because this `c_gameCheatCategoryDevelopment` is a **constant** that was pre-defined (which cannot be changed and will crash if you "forcefully" do so).
 
-Hence, all the mimic internal libs that checks for `GameCheatsEnabled(c_gameCheatCategoryDevelopment)` and `libCore_gv_dEBUGDebuggingEnabled` will be replaced to `true`.
+Hence, all the mimic internal libs that check for `GameCheatsEnabled(c_gameCheatCategoryDevelopment)` and `libCore_gv_dEBUGDebuggingEnabled` will be replaced with `true`.
 
 ##### Override `TriggerDebugOutput()` with a custom command `MimicTriggerDebugOutput()`
 
-Since those code are for debug purpose only, if you have played around SC2 Maps, you should have come across the `TriggerDebugOutput` function. This is internally, which looks something like this:
+Since this code is for debugging purposes only: if you have played around with SC2 maps, you should have come across the `TriggerDebugOutput` function. It outputs messages to an internal debug window, which looks something like this:
 
 ![SC2 debug window](https://i.imgur.com/7IofkYI.png)
 
-However, I cannot find a way to get the debug window up despite manually calling the debug window out. This tool is extremely useful for debugging if Heroes can call it out. Well, unfortunately.
+However, I cannot find a way to bring up the debug window in Heroes, even when calling it manually. Unfortunately, as it would be extremely useful for debugging.
 
-Those messages still carry out important information about the current state of the trigger call it was changed the `TriggerDebugOutput` inside the mimic internal libs to a custom function, that will output the message to `c_messageAreaSubtitle` instead, like how all the chat commands outputs.
+Since those messages still carry important information about the current state of the trigger, I have changed `TriggerDebugOutput` inside the mimic internal libs to a custom function that outputs the message to `c_messageAreaSubtitle` instead, like how all the chat commands output.
 
 **Note:** This feature is *disabled* by default. Meaning it will not show any messages. This is to prevent the bombardment from `SupportLib`'s logging messages (like `00:00|Player 1|ExperienceContribution 1234`). If you would like to toggle this functionality, you can use the chat command `tmtdo` or `togglemimictriggerdebugoutput` to do so.
 
 ##### Prefixing Chat Commands
 
-In order to prevent a chat command have conflict with the original lib (for example both internal and mimic lib listen for the same chat command and execute the same function), I have added a `m` prefix to all chat commands, regardless what characters do they start with.
+To prevent chat commands from conflicting with the original lib (for example both internal and mimic lib listen for the same chat command and execute the same function), I have added a `m` prefix to all chat commands, regardless of what character they start with.
 
 For example:
 
@@ -293,28 +293,28 @@ Internal Command | Mimicked Command
 
 **Command**: `npm run patch:libraries`
 
->Use `npm run watch:libraries` for automatically run the command above when required files were changed.
+>Use `npm run watch:libraries` to automatically run the command above when required files change.
 
 Automatically removes all `//_heroes_replace_//` strings in the Modules folder, reducing the chance of human error.
 
-After exported and saved the galaxy file, run this command and enter Try mode to test it out.
+After exporting and saving the galaxy file, run this command and enter Try Mode to test it out.
 
-This does not need to do a manual search/replace in Galaxy Editor.
+This removes the need to do a manual search/replace in SC2 Editor.
 
 ---
 
-### Tool - Build Usage Doc ([usage.md](./usage/index.md))
+### Tool - Build Usage Doc ([Usage](./usage/index.md))
 **Command**: `npm run build:usagedoc`
 
->Use `npm run watch:usagedoc` for automatically run the command above when required files were changed.
+>Use `npm run watch:usagedoc` to automatically run the command above when required files change.
 
-Builds the [usage.md](./usage/index.md) document from `usage.json` in `./docs/gen/usage.json`.
+Builds the [Usage](./usage/index.md) documents from `usage.json` in `./docs/gen/usage.json`.
 
 ---
 
-### Tool - Build Showcase Doc ([showcase.md](./showcase/index.md))
+### Tool - Build Showcase Doc ([Community Showcases](./showcase/index.md))
 **Command**: `npm run build:showcasedoc`
 
-Builds the [showcase.md](./showcase/index.md) document from `showcase.json` in `./docs/gen/showcase.json` and the individual showcase entries stored under `./docs/gen/showcase/`.
+Builds the [Community Showcases](./showcase/index.md) documents from `showcase.json` in `./docs/gen/showcase.json` and the individual showcase entries stored under `./docs/gen/showcase/`.
 
 Each subdirectory inside `./docs/gen/showcase/` represents a single showcase entry and must contain a `metadata.json` file. An optional `files/` subdirectory may also be included, whose contents will be embedded as fenced code blocks in the generated document.
