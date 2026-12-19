@@ -21,9 +21,9 @@ All modules are under the `/Modules` directory in `(10)trymemode.stormmap/base.s
 | Builder Mode |`LibBuilderMode.galaxy`|`libBULM`|A Builder Module that allows you to place objects anywhere in the map.|
 | FPS Mode|`LibFPSMode.galaxy`|`libFPSM`|A FPS Module that allows you to see the map in first person camera.|
 | Free Camera Mode|`LibFreeCameraMode.galaxy`|`libFRCM`|Free Camera Mode allows you to change the angle of the camera easily.|
-| Funny Module |`LibFunny.galaxy`|`libFUNY`|Some random code that I put in when I am bored.|
+| Funny Module |`LibFunny.galaxy`|`libFUNY`|Miscellaneous experimental features with no practical use.|
 
-You can easily add or use the above modules in your map!
+You can add or use the above modules in your own map.
 
 1. Copy the whole directory `Modules` in `base.stormdata`
 2. Put it in your mods or map file's directory, should be something like `/your/path/to/ModOrMap.stormmap(or .stormmod)/base.stormdata/Modules`
@@ -32,10 +32,10 @@ You can easily add or use the above modules in your map!
 
 If you are developing a map, you should have a `MapScript.galaxy` file in the root of your map directory.
 
->Note: I suggest using a text editor that supports syntax highlighting such as Sublime Text, VS Code or Notepad++
+>Note: A text editor that supports syntax highlighting is recommended, such as Sublime Text, VS Code or Notepad++
 
 1. Open the `MapScript.galaxy` in your text editor.
-2. For the first few lines, you should see a bunch of `include "XXXX"`. (If not, just add it on top of the file.)
+2. For the first few lines, you should see several `include "XXXX"` lines. (If not, add it at the top of the file.)
 3. After the last line, add the code in a new line: `include "Modules/LibModuleLoader"`:
      
         include "XXXXXXX"
@@ -73,10 +73,10 @@ If you are developing a map, you should have a `MapScript.galaxy` file in the ro
 
 If you are developing a mod, you should have created a `.galaxy` file inside `base.stormdata` directory. If not, create one using tools such as SC2 Editor and add a trigger library, or make your own.
 
->Note: I suggest using a text editor that supports syntax highlighting such as Sublime Text, VS Code or Notepad++
+>Note: A text editor that supports syntax highlighting is recommended, such as Sublime Text, VS Code or Notepad++
 
 1. Open the `.galaxy` in your text editor.
-2. For the first few lines, you should see a bunch of `include "XXXX"`. (If not, just add it on top of the file.)
+2. For the first few lines, you should see several `include "XXXX"` lines. (If not, add it at the top of the file.)
 3. After the last line, add the code in a new line: `include "Modules/LibModuleLoader"`:
      
         include "XXXXXXX"

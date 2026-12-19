@@ -1030,7 +1030,7 @@
             "",
             ">Note: Due to memory limitations, only the **last 500 summoned units** can be removed with this command. Older units will not be affected. To remove ALL summoned units, either respec your hero or restart the game.",
             "",
-            ">Self note: Each `MaxPlayer[16][500]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used."
+            ">Note: Each `MaxPlayer[16][500]` uses roughly the same memory as 30 `EventChatMessage` triggers, so allocating more memory here reduces the number of triggers available."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -1677,7 +1677,7 @@
             "- Area Target/Skillshot Abilities: Targets the mouse location (e.g. Varian Lion's Fang)",
             "- Unit Targeting Abilities: Targets the closest unit to the mouse location within a radius of 5 (e.g. Varian Charge)",
             "",
-            "*Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some crazy effects.*",
+            "*Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some powerful combinations.*",
             "",
             "For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `ZeratulVoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast Void Prison with ease.",
             "",
@@ -1685,7 +1685,7 @@
             "",
             ">Note: It simply issues orders automatically and will replace the current order, so auto casting some abilities may make it hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units more easily.",
             "",
-            ">Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and required talents. For even crazier effects, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ults or triple Varian banners."
+            ">Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and required talents. For more extreme combinations, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ults or triple Varian banners."
           ],
           "uiAvailable": false,
           "parameters": [
@@ -1981,7 +1981,7 @@
           "shortCommand": "sat",
           "command": "selectalltalent",
           "description": [
-            "Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blades+Smash+Taunt and triple banners?",
+            "Select all talents for a player, e.g. a Zeratul with both Q and AA build talents, or a Varian with Twin Blades+Smash+Taunt and triple banners.",
             ">Note: This uses the built-in `libGame_gf_TalentsChooseTalentForPlayer()` function, which adds talents for the player's current hero only. Summoned hero units do not count. Unlike the `addalltalent` command, this works reliably most of the time."
           ],
           "uiAvailable": false,
@@ -2817,7 +2817,7 @@
         "overrideContent": [
           "**This system is still in early development.**",
           "FPS Mode lets you view the map through a first-person camera attached to your unit. The camera continuously looks forward and rotates while the mode is active.",
-          "To toggle FPS mode, simply use the `fps` chat command.",
+          "To toggle FPS mode, use the `fps` chat command.",
           "### Controls",
           " - `u` : Move your unit forward. (It will also clear queued commands and **Hold Position** after moving.)",
           " - `← (arrow key)` : Turn your unit and camera to the left.",
@@ -2837,7 +2837,7 @@
         "overrideContent": [
           "**This system is still in early development.**",
           "Free Camera Mode lets you use the `Middle Mouse Wheel` to freely change your camera angle and direction.",
-          "To enable or disable it, simply use the chat command `tfc` or `togglefreecamera`!",
+          "To enable or disable it, use the chat command `tfc` or `togglefreecamera`.",
           ">Note: Camera pan (moving the camera by pushing the mouse to the edge) will be disabled when Free Camera Mode is active."
         ],
         "file": "./docs/usage/LibFreeCameraMode.md"
@@ -2848,7 +2848,7 @@
         "title": "Funny Stuff",
         "name": "LibFunny.galaxy",
         "id": "libFUNY",
-        "description": "Random useless stuff just for the lolz.",
+        "description": "Miscellaneous experimental features with no practical use.",
         "overrideContent": ">Vm0weE1HRnRVWGRPVmxwT1ZsZG9WRmxVU205alJsVjNWMjFHYUZKdVFsaFdiWFF3VmtkS1NGVnVjRnBXVmxsM1dWWmFTMWRYUmtsYVJscFhUVEF4TkZkV1dsWmtNbFpJVkd0c1ZXSkdTbGhXYlhoM1UxWmtXV05GZEZSaVZscFhWR3hhYjFReFdsVlNiV2hoVmpOQ1ExUnNSVGxRVVQwOQ==",
         "file": "./docs/usage/LibFunny.md"
       }

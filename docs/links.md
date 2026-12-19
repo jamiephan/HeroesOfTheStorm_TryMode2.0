@@ -6,7 +6,7 @@ last_modified_date: 2026-12-19 16:50:00
 
 # 🔗 Useful Resources
 
-## My other related projects
+## Related Projects
 
 - [Try Mode 2.0 Repo](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2.0)
   - The main repo for this Try Mode 2.0 project
@@ -21,7 +21,7 @@ last_modified_date: 2026-12-19 16:50:00
 - [Heroes AI Maps Repo](https://github.com/jamiephan/HeroesOfTheStorm_AIMaps)
   - An automated repo for automatically patching the map files from the s2ma repo, then generating the AI composition matrix (e.g. 1v1, 3v2, 4v5 or spectator mode: no player and watching 5v5 AIs)
 - [CascLib/StormLib NAPI Binding Mono Repo](https://github.com/jamiephan/casclib-stormlib-monorepo)
-  - A Node.js native binding library for CascLib and StormLib. Used by my other projects for game data extraction and MPQ file management. Because it's a native binding, the speed is way faster than calling the CLI tool (e.g. `CascView.exe` or `MPQEditor.exe`).
+  - A Node.js native binding library for CascLib and StormLib. Used by the other projects above for game data extraction and MPQ file management. Because it's a native binding, it is significantly faster than calling the CLI tools (e.g. `CascView.exe` or `MPQEditor.exe`).
 
 ## External Projects (Many thanks to the authors!)
 
@@ -30,4 +30,4 @@ last_modified_date: 2026-12-19 16:50:00
 - [StormLib](https://github.com/ladislav-zezula/StormLib)
   - For MPQ file management (extract, create), which is used by Heroes's `stormmod` and `stormmap` files.
 - [wowdev](https://wowdev.wiki/NGDP)
-  - A gold mine of information about how Blizzard's game management and format works
+  - A comprehensive source of information about Blizzard's game data management and file formats

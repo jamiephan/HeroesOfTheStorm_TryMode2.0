@@ -1,7 +1,7 @@
 ---
 title: 📚 Units Library
 nav_order: 2
-last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
+last_modified_date: Sat, 19 Dec 2026 09:00:09 GMT
 parent: 💻 Usage
 ---
 
@@ -224,7 +224,7 @@ Clear all summoned unit(s) (spawned via the [summon](LibUnits.md#-command-summon
 
 >Note: Due to memory limitations, only the **last 500 summoned units** can be removed with this command. Older units will not be affected. To remove ALL summoned units, either respec your hero or restart the game.
 
->Self note: Each `MaxPlayer[16][500]` is equivalent to around 30 `EventChatMessage` triggers. So the more memory assigned to this, the fewer triggers can be used.
+>Note: Each `MaxPlayer[16][500]` uses roughly the same memory as 30 `EventChatMessage` triggers, so allocating more memory here reduces the number of triggers available.
 
 ### ⚙️ Parameters:
 {: .no_toc }
@@ -850,7 +850,7 @@ Toggle autocast for abilities (including active hotbar 1-6 abilities), continuou
 - Area Target/Skillshot Abilities: Targets the mouse location (e.g. Varian Lion's Fang)
 - Unit Targeting Abilities: Targets the closest unit to the mouse location within a radius of 5 (e.g. Varian Charge)
 
-*Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some crazy effects.*
+*Tip: Combine with [`togglecdr`](LibUtilities.md#-command-togglecdr) for some powerful combinations.*
 
 For abilities that have a cancel option, like Zeratul's Void Prison (`ZeratulVoidPrison`), you normally cannot cast them multiple times using the UI or hotkey R, because the button is rebound to `ZeratulVoidPrisonCancel`. However, this command can bypass this limit as it issues the order directly without sending the cancel ability command order, so you can mass cast Void Prison with ease.
 
@@ -858,7 +858,7 @@ You can enable up to 10 abilities at once, although the parameter doc below cann
 
 >Note: It simply issues orders automatically and will replace the current order, so auto casting some abilities may make it hard to move your unit. You can use [builder mode (`backspace`)](LibBuilderMode.md) to move the units more easily.
 
->Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and required talents. For even crazier effects, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ults or triple Varian banners.
+>Note: It will respect all requirements and limits of the abilities, such as cast time (CastIntroTime) and required talents. For more extreme combinations, you can use [`modifycatalogvalue`](LibPlayers.md#-command-modifycatalogvalue) to remove the cast time and [`selectalltalent`](LibPlayers.md#-command-selectalltalent) or [`addtalent`](LibPlayers.md#-command-addtalent) to add talents, such as having 2 ults or triple Varian banners.
 
 ### ⚙️ Parameters:
 {: .no_toc }

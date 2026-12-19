@@ -36,7 +36,7 @@ Then, in [`Includes.xml`](https://github.com/jamiephan/HeroesOfTheStorm_TryMode2
 
 Afterwards, reload the Try Mode map (completely exit and re-enter the map) and you should see the mod loaded.
 
-> You can also obtain a list of official Heroes of the Storm stormmod files from my `*.s2ma` game data extraction repo: [https://github.com/jamiephan/HeroesOfTheStorm_S2MA](https://github.com/jamiephan/HeroesOfTheStorm_S2MA)
+> You can also obtain a list of official Heroes of the Storm stormmod files from the `*.s2ma` game data extraction repo: [https://github.com/jamiephan/HeroesOfTheStorm_S2MA](https://github.com/jamiephan/HeroesOfTheStorm_S2MA)
 
 **Examples:**
 
@@ -123,7 +123,7 @@ The `path` is relative to `base.stormdata`. If you place it in `(10)trymemode.st
 
 To automate this process, use the [Build XML tool](tools.md#tool---automatically-generate-gamedataxml).
 
-Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, you should see that Maiev's Q damage has skyrocketed with no cooldown:
+Restart the Try Mode by exiting and re-entering, or by using the [`restartgame`](./usage/LibUtilities.md#-command-restartgame) command, Maiev's Q should now deal massive damage with no cooldown:
 
 ![Maiev Q Damage](https://i.imgur.com/yHJjpeo.png)
 
@@ -187,7 +187,7 @@ The `Modules_Editor.SC2Mod` is also available in `(10)trymemode.stormmap/base.st
 Since Heroes is a modified SC2 Engine, it introduced new native functions that cannot be found on SC2 Editor such as `SetTalentEnabled()` which is a function to enable or disable a talent (Note: Not to be confused with `SetTalentsEnabled()` in SC2 Editor.)
 
 {: .important }
-> The reverse is also true: some functions are removed from Heroes or the function signature is changed, such as `UnitItem()`, this will cause an error in Heroes and the map cannot be loaded, even though it is valid in SC2 Editor. You may need to experiment a bit on it. A tip is to check the existing Heroes galaxy game file and check how the native function is called. You can get it from [my game data repo](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata).
+> The reverse is also true: some functions are removed from Heroes or the function signature is changed, such as `UnitItem()`, this will cause an error in Heroes and the map cannot be loaded, even though it is valid in SC2 Editor. You may need to experiment a bit on it. A tip is to check the existing Heroes galaxy game file and check how the native function is called. You can get it from the [game data repo](https://github.com/jamiephan/HeroesOfTheStorm_Gamedata).
 
 To add the Heroes Specific script:
 
@@ -234,7 +234,7 @@ This section demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor
 2. On this screen, do a Find -> Replace or Ctrl + H: 
   ![manual-step-2](https://i.imgur.com/ZzyUrT6.png)
 
-3. Type in `//_heroes_replace_//` for text and empty text box for `Replace With` and spam the `Replace` Button (Not `Replace All`) until it can no longer replace anymore: 
+3. Type in `//_heroes_replace_//` for text and empty text box for `Replace With` and click the `Replace` button repeatedly (not `Replace All`) until there are no more matches: 
   ![manual-step-3](https://i.imgur.com/v9EePbP.png)
 
 4. Close the Replace Dialog and export the file: 
@@ -245,7 +245,7 @@ This section demonstrates how to remove the `//_heroes_replace_//` in SC2 Editor
 
 ### Error and Debugging
 
-If you encounter stuff like this, most likely you have an error in your galaxy files:
+If you see an error like the one below, there is most likely an error in your galaxy files:
 
 ![Map script error](https://i.imgur.com/cjXbq07.jpg)
 
@@ -265,7 +265,7 @@ You can use this to replace other assets such as `*.dds` (texture), `*.m3` (mode
 
 ### Editing Asset Files (.dds)
 
-I recommend using a plugin [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop) to edit the .dds files with Photoshop. 
+The [NVIDIA Texture Tools for Adobe Photoshop](https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop) plugin is recommended for editing `.dds` files in Photoshop.
 
 > Note: When saving, remember to choose `No MIP maps` inside the `MIP Map Generation` section. 
 

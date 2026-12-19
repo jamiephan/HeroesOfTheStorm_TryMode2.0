@@ -1,7 +1,7 @@
 ---
 title: 📚 Players Library
 nav_order: 3
-last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
+last_modified_date: Sat, 19 Dec 2026 09:00:09 GMT
 parent: 💻 Usage
 ---
 
@@ -838,7 +838,7 @@ Override the current respawn timer for all players.
 
 ### 📝 Description: 
 {: .no_toc }
-Select all talents for a player. Ever wonder what a Q and AA build Zeratul at the same time would feel like? Or a Varian with Twin Blades+Smash+Taunt and triple banners?
+Select all talents for a player, e.g. a Zeratul with both Q and AA build talents, or a Varian with Twin Blades+Smash+Taunt and triple banners.
 >Note: This uses the built-in `libGame_gf_TalentsChooseTalentForPlayer()` function, which adds talents for the player's current hero only. Summoned hero units do not count. Unlike the `addalltalent` command, this works reliably most of the time.
 
 ### ⚙️ Parameters:

@@ -78,7 +78,7 @@ Use this when you want to force a fresh download of game files on the next extra
 
 The tool will extract all of the `*.s2ma` files and output them to `s2ma/` directory.
 
-To view or extract them, I suggest using [MPQ Editor](http://www.zezula.net/en/mpq/download.html).
+To view or extract them, [MPQ Editor](http://www.zezula.net/en/mpq/download.html) is recommended.
 
 > Note: This is the same as [s2ma repo](https://github.com/jamiephan/HeroesOfTheStorm_S2MA)
 
@@ -237,11 +237,11 @@ Mimic Libraries are identical to internal trigger libs (Created by Blizzard). Ho
 
 >TODO: Find out what causes LibAIAI.galaxy to crash the map when mimicked. Currently that lib is excluded from mimicking. 
 
-Hence, I have created a mimic lib that is identical to internal libs, but modified a few things automatically.
+Therefore, the tool generates mimic libs that are identical to the internal libs, with a few automatic modifications:
 
 ##### Renamed all triggers, variables, functions, etc.
 
-To prevent conflicts with the original library, I have renamed the prefix to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will be changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
+To prevent conflicts with the original library, the prefix is renamed to `Mimic[LibFileName]`, for example `libSprt_gt_DEBUGShortHeroDeath_Func` will be changed to `MimicSupportLib_gt_DEBUGShortHeroDeath_Func`.
 
 ##### Changed Game Cheat Detection (Dev/Prod build detect)
 
@@ -269,15 +269,15 @@ Since this code is for debugging purposes only: if you have played around with S
 
 ![SC2 debug window](https://i.imgur.com/7IofkYI.png)
 
-However, I cannot find a way to bring up the debug window in Heroes, even when calling it manually. Unfortunately, as it would be extremely useful for debugging.
+However, there is currently no known way to bring up the debug window in Heroes, even when calling it manually.
 
-Since those messages still carry important information about the current state of the trigger, I have changed `TriggerDebugOutput` inside the mimic internal libs to a custom function that outputs the message to `c_messageAreaSubtitle` instead, like how all the chat commands output.
+Since those messages still carry important information about the current state of the trigger, `TriggerDebugOutput` inside the mimic internal libs is replaced with a custom function that outputs the message to `c_messageAreaSubtitle` instead, like how all the chat commands output.
 
-**Note:** This feature is *disabled* by default. Meaning it will not show any messages. This is to prevent the bombardment from `SupportLib`'s logging messages (like `00:00|Player 1|ExperienceContribution 1234`). If you would like to toggle this functionality, you can use the chat command `tmtdo` or `togglemimictriggerdebugoutput` to do so.
+**Note:** This feature is *disabled* by default. Meaning it will not show any messages. This prevents flooding from `SupportLib`'s logging messages (like `00:00|Player 1|ExperienceContribution 1234`). If you would like to toggle this functionality, you can use the chat command `tmtdo` or `togglemimictriggerdebugoutput` to do so.
 
 ##### Prefixing Chat Commands
 
-To prevent chat commands from conflicting with the original lib (for example both internal and mimic lib listen for the same chat command and execute the same function), I have added a `m` prefix to all chat commands, regardless of what character they start with.
+To prevent chat commands from conflicting with the original lib (for example both internal and mimic lib listen for the same chat command and execute the same function), an `m` prefix is added to all chat commands, regardless of what character they start with.
 
 For example:
 

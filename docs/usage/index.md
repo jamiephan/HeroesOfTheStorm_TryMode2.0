@@ -1,7 +1,7 @@
 ---
 title: 💻 Usage
 nav_order: 2
-last_modified_date: Sat, 19 Dec 2026 08:47:54 GMT
+last_modified_date: Sat, 19 Dec 2026 09:00:09 GMT
 permalink: usage.html
 ---
 
@@ -22,4 +22,4 @@ Some commands have a UI counterpart that displays a menu of options and features
 |Builder Mode|LibBuilderMode.galaxy|libBULM|A Builder Library that allows you to place objects anywhere on the map.|
 |FPS Mode|LibFPSMode.galaxy|libFPSM|A First-Person Shooter-like library that allows you to see the map from a first-person camera.|
 |Free Camera Mode|LibFreeCameraMode.galaxy|libFRCM|Free Camera Mode allows you to change the angle of the camera easily.|
-|Funny Stuff|LibFunny.galaxy|libFUNY|Random useless stuff just for the lolz.|
+|Funny Stuff|LibFunny.galaxy|libFUNY|Miscellaneous experimental features with no practical use.|

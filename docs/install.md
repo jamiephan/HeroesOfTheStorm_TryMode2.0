@@ -93,7 +93,7 @@ You may use the symlink util in this repo. Please refer to the [symlink tool for
 > This installation method is not recommended. But kept here for documentation purposes.
 
 
-> Note: Using the two command lines (obviously change the executable as well) method below might work on Linux or macOS, but I haven't tested it out.
+> Note: The two command line methods below may work on Linux or macOS (with the executable path changed accordingly), but they have not been tested.
 
 **Important**: Using the methods in this section will prevent things such as hero talents from loading.
 
